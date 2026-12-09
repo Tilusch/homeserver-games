@@ -10,7 +10,7 @@ env:
   GAME_VERSION: "1.22.7"         # bump to update the server; it downloads the new version on start
   GAME_BRANCH: "stable"
   # Rebuild serverconfig.json from these variables on every start, so Git stays the source of truth.
-  REGENERATE_CONFIG: "false"
+  REGENERATE_CONFIG: "true"
   serverName: "Jonasservers Vintage Story"
   serverDescription: ""
   advertiseServer: "true"        # listed in the public server list (still needs the password)
