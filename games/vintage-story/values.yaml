@@ -10,13 +10,13 @@ env:
   GAME_VERSION: "1.22.7"         # bump to update the server; it downloads the new version on start
   GAME_BRANCH: "stable"
   # Rebuild serverconfig.json from these variables on every start, so Git stays the source of truth.
-  REGENERATE_CONFIG: "true"
-  serverName: "Tilheini Vintage Story"
+  REGENERATE_CONFIG: "false"
+  serverName: "Jonasservers Vintage Story"
   serverDescription: ""
   advertiseServer: "true"        # listed in the public server list (still needs the password)
   maxPlayers: "16"
   # World creation settings: only used when the world is first created. Don't change them afterwards.
-  worldName: "Tilheini"
+  worldName: "jonasservers"
   playStyle: "surviveandbuild"
   playStyleLangCode: "preset-surviveandbuild"
   gameMode: "survival"
@@ -24,13 +24,15 @@ env:
   startupCommands: ""
   BACKUP_CRON_SCHEDULE: "0 4 * * *"
   BACKUP_RETENTION_DAYS: "7"
+  port: 42421
+
 
 ports:
   - name: game-tcp
-    port: 42420
+    port: 42421
     protocol: TCP
   - name: game-udp
-    port: 42420
+    port: 42421
     protocol: UDP
 
 volumes:
