@@ -70,13 +70,13 @@ terminationGracePeriodSeconds: 120
 # Vintage Story itself provides game, creative and survival. Mod settings live in charts/vintage-story/files/ModConfig/.
 mods:
   - id: aculinaryartillery
-    version: "2.0.0-dev.28"
-    url: https://moddbcdn.vintagestory.at/ACulinaryArtillery_2_5c56c995ad8579d8cf7826c2e59252dd.zip?dl=ACulinaryArtillery_2.0.0-dev.28.zip
-    sha256: 95ee7899231531f939eda6df3b76a02b80b68ea4317797fbaba85107cc6133dc
+    version: "2.0.0-dev.32"
+    url: https://moddbcdn.vintagestory.at/ACulinaryArtillery_2_2cce38a4a95049ce37f67fe08fa409cc.zip?dl=ACulinaryArtillery_2.0.0-dev.32.zip
+    sha256: 4b5ce8c5c63f926ad444b50a890145fc5f1d8185a4eade685ee355b34139adb4
   - id: alchemy
-    version: "2.2.0-rc.13"
-    url: https://moddbcdn.vintagestory.at/alchemy_2.2.0-rc.13_dec90370c9e1bff9095b830292519086.zip?dl=alchemy_2.2.0-rc.13.zip
-    sha256: 2c08ff2c0f9b112f9b50510d19bef75dad47b6a91894d2b88d399256346ae2b8
+    version: "2.2.0-rc.20"
+    url: https://moddbcdn.vintagestory.at/alchemy_2.2.0-rc.20_3326a31057ff1fd5fde7437a47f36860.zip?dl=alchemy_2.2.0-rc.20.zip
+    sha256: c5127897c8c950913706e3b7af221833a6afbbd9c93ca3041b1288b16162d4e4
   - id: algernonsterrainsampler
     version: "1.3.0"
     url: https://moddbcdn.vintagestory.at/algernonsterrainsamp_0be33a8b368709a18f5e56a2ce126555.zip?dl=algernonsterrainsampler_1.3.0.zip
@@ -94,29 +94,29 @@ mods:
     url: https://moddbcdn.vintagestory.at/Animation+Pack+Alpha_0964acb65796b9a9695bdc2413644c1d.zip?dl=Animation%20Pack%20Alpha%201.0.1.zip
     sha256: 16ff73014f5eb617ca2499779af78980b1b8ee2e9f7247ccb609ea5b31670a6c
   - id: armoryfork
-    version: "1.11.3"
-    url: https://moddbcdn.vintagestory.at/armoryfork_1.11.3_906c93efad8429df529dd6e2a2b681ec.zip?dl=armoryfork_1.11.3.zip
-    sha256: b95624fc5353bd64b4e7f423f03f839fafb7ad7661e0c8c02593bac87220b4e2
+    version: "1.11.4"
+    url: https://moddbcdn.vintagestory.at/armoryfork_1.11.4_eb00c65656e6f42588320c2f253c46d8.zip?dl=armoryfork_1.11.4.zip
+    sha256: 694a7db9b0842b71fb2ab3d3aeba286464f39ddb4835472e1fe74df5bd08d6cf
   - id: attributerenderinglibrary
     version: "3.2.0"
     url: https://moddbcdn.vintagestory.at/AttributeRenderingLi_117a8fe384afa5aaba82adbad4b40bd4.zip?dl=AttributeRenderingLibrary-v3.2.0.zip
     sha256: 9665cb8e1e6c8f546168615431a704722cda4a8f016070869e093e2128cc71aa
   - id: barkcanoe
-    version: "1227.0.2"
-    url: https://moddbcdn.vintagestory.at/barkcanoemod-1227.0._5f5844d75b7285f55319ca4aefe6ab9d.zip?dl=barkcanoemod-1227.0.2.zip
-    sha256: 0274f259852d931bc82d8298a4cd62cb8ab6ac32ab637e27380d768379c71f7b
+    version: "1227.0.6"
+    url: https://moddbcdn.vintagestory.at/barkcanoemod-1227.0._73f7ceb9f7420e10e96c0074d25e4f67.zip?dl=barkcanoemod-1227.0.6.zip
+    sha256: 0f5d7cfb9ecaf217a65cd203a1dd89f8f538e20201d8be95f130bb2fe0b6a107
   - id: bedspawnv2
     version: "1.7.1"
     url: https://moddbcdn.vintagestory.at/bedspawnv2_1.7.1_f2d9bae392c4b8e615eaab23c841b4d7.zip?dl=bedspawnv2_1.7.1.zip
     sha256: 1e1768eb60b5ef105822017547a22f9f1dacaf51cecfcfbb87447acd181a59ef
   - id: betterruins
-    version: "0.6.4"
-    url: https://moddbcdn.vintagestory.at/BetterRuinsv0.6.4_bb48a341ebae096d314f0e77088ccccc.zip?dl=BetterRuinsv0.6.4.zip
-    sha256: c71a4c7d0082d198ce673a0587bdd9722a4ad2911871cad9f069cbca35e28b18
+    version: "0.6.5"
+    url: https://moddbcdn.vintagestory.at/BetterRuinsv0.6.5_65e4f5d676eb6d687ca5bf3364bb5b39.zip?dl=BetterRuinsv0.6.5.zip
+    sha256: 89e80b5f2f6a2bba416911cf0c0b44d85b34cf6c2d717f9a14e445b9b26e2759
   - id: bovinae
-    version: "0.3.6"
-    url: https://moddbcdn.vintagestory.at/FotSA-Bovinae-v0.3.6_b5f28fb3f8a5e6a85431aa4cb548e470.zip?dl=FotSA-Bovinae-v0.3.6.zip
-    sha256: 4be82ffdf2407afd52f985ab37821a4c293d14bcf9c75be9ac1ed44652ed0930
+    version: "1.0.4"
+    url: https://moddbcdn.vintagestory.at/FotSA-Bovinae-v1.0.4_2dabddb848e2d68807d88e5f71b473f6.zip?dl=FotSA-Bovinae-v1.0.4.zip
+    sha256: e71a06ae64a3161dcef32a90998e2bda6befe93ef68842220e436f30ca1d82df
   - id: butchering
     version: "1.14.3"
     url: https://moddbcdn.vintagestory.at/butchering_1.14.3_c4cd6ad9c6aadc28cf09a25574cd2c88.zip?dl=butchering_1.14.3.zip
@@ -126,13 +126,17 @@ mods:
     url: https://moddbcdn.vintagestory.at/FotSA-Caninae-v1.1.1_44ee0f22733ed81f6c289f348ad91577.zip?dl=FotSA-Caninae-v1.1.10.zip
     sha256: 98890571781afabeabcbb410d05b5792280eb8670d49201139e91412b86c3842
   - id: capreolinae
-    version: "2.0.20"
-    url: https://moddbcdn.vintagestory.at/FotSA-Capreolinae-v2_6673d9bec701a191224d2d081b45d3ea.zip?dl=FotSA-Capreolinae-v2.0.20.zip
-    sha256: 46e07228d917ad0434392dc99a0059ee9e61ed15d188fe47b38c19b0ead4404c
+    version: "2.0.21"
+    url: https://moddbcdn.vintagestory.at/FotSA-Capreolinae-v2_9c3def825be5c59713c6ae0ede1bb268.zip?dl=FotSA-Capreolinae-v2.0.21.zip
+    sha256: baae8f7755ea92a9e6061811f22eab9eee7f6e9e36294a18e94ccf4c58cb19f3
   - id: carryon
-    version: "1.14.3"
-    url: https://moddbcdn.vintagestory.at/CarryOn-1.22.0_v1.14_6433d23712caab1513f4189fc39b8b92.zip?dl=CarryOn-1.22.0_v1.14.3.zip
-    sha256: 75de8f4d5aa76c32550895a86f8fbb8c8a8fab6d02a2699f7b23983d829ef82b
+    version: "2.0.0-rc.1"
+    url: https://moddbcdn.vintagestory.at/CarryOn-1.22.0_v2.0._61efe1fabff7a88a6faaba0f2ddd6430.zip?dl=CarryOn-1.22.0_v2.0.0-rc.1.zip
+    sha256: 7bdd19f141fde4f7ed6588cac05d51a2d2d5d56ed618cba461f76a4dde42be80
+  - id: carryonlib
+    version: "1.0.0-rc.1"
+    url: https://moddbcdn.vintagestory.at/CarryOnLib-1.22.0_v1_025bcde007517cc105b720ca5d7d1075.zip?dl=CarryOnLib-1.22.0_v1.0.0-rc.1.zip
+    sha256: 894fc5f506012df75f88e3ecb1b431d944a591d24efa3b23cffc20a58ff2ffbe
   - id: casuariidae
     version: "1.1.14"
     url: https://moddbcdn.vintagestory.at/FotSA-Casuariidae-v1_fc5a3b038f2102fe1e1e22a1198a93ae.zip?dl=FotSA-Casuariidae-v1.1.14.zip
@@ -146,21 +150,21 @@ mods:
     url: https://moddbcdn.vintagestory.at/ChiseledBlockRetenti_b43732bded8947dd50eba7abf322a4bd.zip?dl=ChiseledBlockRetention-2.0.1.zip
     sha256: 38c55f08aa456960b279629c3d1bec5f8b666be4f8e95fec596d3a40d0732ab0
   - id: cervinae
-    version: "0.1.17"
-    url: https://moddbcdn.vintagestory.at/FotSA-Cervinae-v0.1._4cd92868f7ad79f6e5d636a2dcaaf107.zip?dl=FotSA-Cervinae-v0.1.17.zip
-    sha256: 0ca3d364496818c44f18ba442fb043688d2d1c174a2317c1a07b2433a51deece
+    version: "0.1.19"
+    url: https://moddbcdn.vintagestory.at/FotSA-Cervinae-v0.1._e8cfdc359c1a69ef6302877a76ef9252.zip?dl=FotSA-Cervinae-v0.1.19.zip
+    sha256: 244da96fbdf41ec87d2448019c53bf11e2737b29a81c7e98c201086919c7167c
   - id: chelonioidea
-    version: "1.0.10"
-    url: https://moddbcdn.vintagestory.at/FotSA-Chelonioidea-v_b70cb390b867f2fdd6f46470e2a0abb2.zip?dl=FotSA-Chelonioidea-v1.0.10.zip
-    sha256: b544b27243f5a4b6956740bdefe68e1b72641f3c5af1d729d8e37a1bf25df83b
+    version: "1.0.11"
+    url: https://moddbcdn.vintagestory.at/FotSA-Chelonioidea-v_8c5d48c6393d75bab8394d581441cdcc.zip?dl=FotSA-Chelonioidea-v1.0.11.zip
+    sha256: 73915ad28da05c0a62d5cfa483c19c3d71e52498b8ab8ca71d7184f61d43bb2e
   - id: chiseltools
     version: "1.17.9"
     url: https://moddbcdn.vintagestory.at/ChiselTools1.17.9_70ca85b5daafc9f37c539a28d1cdf7c7.zip?dl=ChiselTools1.17.9.zip
     sha256: 8d5d40b66f332f5c1d14d868fce67bdf5f76a95a9aa5185f8389c23539d90fe1
   - id: combatoverhaulfork
-    version: "0.18.9"
-    url: https://moddbcdn.vintagestory.at/combatoverhaulfork_0_76dbadb1a7b003a20c1de79e7cdd1946.zip?dl=combatoverhaulfork_0.18.9.zip
-    sha256: 05189774f90879d667e27a855aaecc30582fd76f05ce75ac80f848fcfd96ba1e
+    version: "0.18.10"
+    url: https://moddbcdn.vintagestory.at/combatoverhaulfork_0_df83095934a42b05aa574ca075b8b32d.zip?dl=combatoverhaulfork_0.18.10.zip
+    sha256: 7566d0aac7a4a70fd64c3b916cd8db93565c2eac8682819da6b31d392fde5b9c
   - id: crossbowsfork
     version: "1.10.1"
     url: https://moddbcdn.vintagestory.at/crossbowsfork_1.10.1_e54e7f5c03d5f89cb9c6dd431b028f7a.zip?dl=crossbowsfork_1.10.1.zip
@@ -174,17 +178,17 @@ mods:
     url: https://moddbcdn.vintagestory.at/DanaTweaks-v4.1.0_f46bde0b7a9a87c44c4e372a4d2e0da3.zip?dl=DanaTweaks-v4.1.0.zip
     sha256: 6267f98f3e1960e3c62e999149110d62313a7778fbef9fa8a28b4810882075e7
   - id: dinornithidae
-    version: "1.0.26"
-    url: https://moddbcdn.vintagestory.at/FotSA-Dinornithidae-_02ea51daf0c54627cd4451281bca08d7.zip?dl=FotSA-Dinornithidae-v1.0.26.zip
-    sha256: 9e1c1af74aa08c2449f0ab42d1661b22133ae84ae593bd2a3e7220d8a1762e46
+    version: "1.0.27"
+    url: https://moddbcdn.vintagestory.at/FotSA-Dinornithidae-_42d55c46f07f679117a81380336f9515.zip?dl=FotSA-Dinornithidae-v1.0.27.zip
+    sha256: 2416137738ab7950b2ee4a209062a36ad3f15420294259b0c691c95811c511ea
   - id: efchefstricks
     version: "1.0.0-dev.6"
     url: https://moddbcdn.vintagestory.at/ExpandedFoods_ChefsT_d41755600bd1dc03f66232775e403dd9.zip?dl=ExpandedFoods_ChefsTricks_1.0.0-dev.6.zip
     sha256: 92e2fa102dd89f2ea706f8dd36325109785a0e9ac1109f5fd0df688f7bf1424f
   - id: effectlib
-    version: "1.2.0"
-    url: https://moddbcdn.vintagestory.at/effectlib_1.2.0_3b2e6727bc34321dbbde2a935a6cc3ac.zip?dl=effectlib_1.2.0.zip
-    sha256: 3ef2c00689c8a744e06e70a1f00d12b55a1ea8396dfb5950d72cd27abfeca0b4
+    version: "1.2.6"
+    url: https://moddbcdn.vintagestory.at/effectlib_1.2.6_c11c2e04564abefde08bc3200d64733f.zip?dl=effectlib_1.2.6.zip
+    sha256: 0ad126ac2163cc7cd6c029d91735d218fb1494feb63a276e0c81d81af6e64ef5
   - id: efmealsmodule
     version: "1.0.0-dev.9"
     url: https://moddbcdn.vintagestory.at/ExpandedFoods_MealsM_72ff1eb4843d72a680f1718585e03236.zip?dl=ExpandedFoods_MealsModule_1.0.0-dev.9.zip
@@ -194,61 +198,81 @@ mods:
     url: https://moddbcdn.vintagestory.at/Auto+Map+Markers+5.0_a8d6be802c1f90ed2c099ef154ae02a5.zip?dl=Auto%20Map%20Markers%205.0.3%20-%20Vintage%20Story%201.22.zip
     sha256: 92a12bd8a6f2db6d1c7b99f8ff116ba8c534b29e6cdb01c91005cf8b0c861e43
   - id: elephantidae
-    version: "1.0.22"
-    url: https://moddbcdn.vintagestory.at/FotSA-Elephantidae-v_6b9932202c88166e7518b9fc98164002.zip?dl=FotSA-Elephantidae-v1.0.22.zip
-    sha256: aa15361daa6d1990fe3fc4c9a461fa0b4470d3883971288aead065ba42f445ac
+    version: "1.0.23"
+    url: https://moddbcdn.vintagestory.at/FotSA-Elephantidae-v_7abcf2a31b5a99affc665439cb7bd792.zip?dl=FotSA-Elephantidae-v1.0.23.zip
+    sha256: f8d50c02d722660f57220204309aba013103647be9e4cb3ec23e66313edaa5c8
+  - id: elkphysics
+    version: "3.0.3"
+    url: https://moddbcdn.vintagestory.at/ElkPhysics+V3.0.3_0ef4dcb208101be5685d15c1964edca2.zip?dl=ElkPhysics%20V3.0.3.zip
+    sha256: 13932ba7555150e53e0e1939343867fe4bbfbfdf48475d7034196a957daf98e9
+  - id: equusferus
+    version: "1.0.6"
+    url: https://moddbcdn.vintagestory.at/equusferus_1.0.6_24c03d3a8a8509ebf882aa20a1a446ec.zip?dl=equusferus_1.0.6.zip
+    sha256: 66851144cb0ee6ff9f8e13a155ff4a3254fa48f81584cc21b7be8c607699ce79
   - id: expandedfoods
-    version: "2.0.0-dev.16"
-    url: https://moddbcdn.vintagestory.at/ExpandedFoods_2.0.0-_8110fa1ab48ade416a3f063aa62837b4.zip?dl=ExpandedFoods_2.0.0-dev.16.zip
-    sha256: 9fd85801a1956c9ccce06f36651c8fd070c6faeece9cc6a68fd4fb59629f1ffc
+    version: "2.0.0-dev.18"
+    url: https://moddbcdn.vintagestory.at/ExpandedFoods_2.0.0-_ada834e3996d53afbdb15b4640256afa.zip?dl=ExpandedFoods_2.0.0-dev.18.zip
+    sha256: 2c31f97d8bae69f05d2d8ade687d143e0b7ce48dd6d2fa8d4ba4e3bc7aba5deb
   - id: facore
-    version: "1.3.0"
-    url: https://moddbcdn.vintagestory.at/FACore+1.3.0_b0f4572dd5d34c818079d4aa6d12e5d4.zip?dl=FACore%201.3.0.zip
-    sha256: d2552ac26f8eca7b160e71dcddf472e8d979bb3724eeee37c6c66585b6064691
+    version: "1.7.0"
+    url: https://moddbcdn.vintagestory.at/FACore+1.7.0_d9cdf7530e6d3fb604660bd796f6f5e9.zip?dl=FACore%201.7.0.zip
+    sha256: b82840f85bdb230e96ae793870348a8b5ae657e548bbee9cd42e00d9b24b55e1
   - id: fadynasties
-    version: "2.2.1"
-    url: https://moddbcdn.vintagestory.at/FA-Chinese-Dynasties_38a02bd066f440df5b457ed43fe6957f.zip?dl=FA-Chinese-Dynasties%202.2.1.zip
-    sha256: 476b900eb41fe144bbaca2dd1ed726ed4bfaf4f1f028b093a543d3cbb9967aa4
+    version: "2.4.1"
+    url: https://moddbcdn.vintagestory.at/FA-Chinese-Dynasties_3a8062b7a1af737e857e9597ebe80b95.zip?dl=FA-Chinese-Dynasties%202.4.1.zip
+    sha256: 608c1b54a2db6e07aff8a29f7a3b20931a8ee462fc17b08fe7ed875a9c824332
   - id: fagothic
-    version: "2.1.2"
-    url: https://moddbcdn.vintagestory.at/FA-Gothic+2.1.2_acf2529bc28850985d24c85aa824302e.zip?dl=FA-Gothic%202.1.2.zip
-    sha256: 498c3d0166345d1ea9d9afb8b548f08c282dd285ea08619f36cbfbf566c5d99c
+    version: "2.3.0"
+    url: https://moddbcdn.vintagestory.at/FA-Gothic+2.3.0_b7d48ec05a79ed23514f2eeb114663af.zip?dl=FA-Gothic%202.3.0.zip
+    sha256: f9e485d07fe6bcddbde2eea2e7bc07137a17bfb515d0b709c1eb5bd5f8313ad8
   - id: fagreenwich
-    version: "2.1.2"
-    url: https://moddbcdn.vintagestory.at/FA-Greenwich+2.1.2_0caa9fde3bcce88e18b3dc3aeeac2082.zip?dl=FA-Greenwich%202.1.2.zip
-    sha256: 1e5691661083035fb81eb695dd9379171ebf8ee1cb4ce47828bcf9a5ffa35e7d
+    version: "2.3.0"
+    url: https://moddbcdn.vintagestory.at/FA-Greenwich+2.3.0_101f5399259e16e5ac4e62e7ff23b6c5.zip?dl=FA-Greenwich%202.3.0.zip
+    sha256: 0350f73916683cbc32613a781c9713da21a7b6ae4dd5c3630f222237884fa77e
   - id: favarangian
-    version: "2.0.3"
-    url: https://moddbcdn.vintagestory.at/FA-Varangian+2.0.3_be3b4c6a0269f9e2c9eac49e1feffdcb.zip?dl=FA-Varangian%202.0.3.zip
-    sha256: 4574841b33365c9bea7bfc80fa810c266dc6d2e416fc2a0dce75d2b084d82aca
+    version: "2.3.0"
+    url: https://moddbcdn.vintagestory.at/FA-Varangian+2.3.0_8d9b643aa093603cbb3c2fa6d2dffdc3.zip?dl=FA-Varangian%202.3.0.zip
+    sha256: 1579dac0865156336c14b3fe21864c656d4581bf2fab3473465a97f927abc563
   - id: faviking
-    version: "2.0.0"
-    url: https://moddbcdn.vintagestory.at/FA-Viking+2.0.0_1f379d17252fb253ffa37cec331fd025.zip?dl=FA-Viking%202.0.0.zip
-    sha256: 60548be4c22b66e2f2a3cdd5b1ad3cd2cb34d4b1df69b9bc35ac412434161fe6
-  - id: feverstonewilds
-    version: "3.1.1"
-    url: https://moddbcdn.vintagestory.at/FeverstoneWilds-v3.1_9fd6454cb864937cbc7fd685c504554f.zip?dl=FeverstoneWilds-v3.1.1-1.22.7.zip
-    sha256: 7c4f790fef2a6fc9821296777aeb20ab55de4d7733864160b45d6b643793bac2
+    version: "2.2.0"
+    url: https://moddbcdn.vintagestory.at/FA-Viking+2.2.0_ca5fbda859f9cbed3ce3214ecaa07f9f.zip?dl=FA-Viking%202.2.0.zip
+    sha256: f1d7e66d331169a7b85bc83b2470ec18424a74d49447213c811641730b691e92
   - id: firearmsfork
     version: "1.10.2"
     url: https://moddbcdn.vintagestory.at/firearmsfork_1.10.2_7bb1b6d4e671ea565a458fc6e73dd2ff.zip?dl=firearmsfork_1.10.2.zip
     sha256: 669bd462cbf0c647724601be3371b24905c50bc57b9d19fafad7c082888f6b0c
+  - id: footprints
+    version: "1.2.17"
+    url: https://moddbcdn.vintagestory.at/Footprints-v1.2.17_35ec86092fb372cec511aaad4e36855d.zip?dl=Footprints-v1.2.17.zip
+    sha256: 260188725531b1aaf80fe130c3f36fdf509dafee920cded598452eec95d4f008
   - id: fromgoldencombs
     version: "2.1.0"
     url: https://moddbcdn.vintagestory.at/FromGoldenCombs-1.22_c354c354291c59cabd3d5052c5270d46.zip?dl=FromGoldenCombs-1.22-v2.1.0.zip
     sha256: f07ebc5244835332d95be3b84c463de85a96a83ba221d7752e96879bd9955f3b
+  - id: genelib
+    version: "3.2.1"
+    url: https://moddbcdn.vintagestory.at/genelib_3.2.1_84c992a6654368e94a281b90a80b1475.zip?dl=genelib_3.2.1.zip
+    sha256: a222d7b1d6f30f2b7479703bd14a1d0bb994d7fc3829ef757bf7c0625ff28165
+  - id: ghostchunks
+    version: "1.6.27"
+    url: https://moddbcdn.vintagestory.at/GhostChunks1.6.27_679fccabe11d907c0e3156db9fbe8f8b.zip?dl=GhostChunks1.6.27.zip
+    sha256: 1ec88f61fc5945ee02ec1abb2244bde582547f3bbffcbf25984aa1b289513841
   - id: iniidae
     version: "0.1.8"
     url: https://moddbcdn.vintagestory.at/FotSA-Iniidae-v0.1.8_65c74e4c56ab2869933dde1e9cf90b65.zip?dl=FotSA-Iniidae-v0.1.8.zip
     sha256: d8fa18bf2c6e8744e9093f12289b3d00abde760e018d04e84e81d82a358562fc
+  - id: jaunt
+    version: "3.3.1"
+    url: https://moddbcdn.vintagestory.at/jaunt_3.3.1_617dce59cb047b3401016a2fbd887ca5.zip?dl=jaunt_3.3.1.zip
+    sha256: 54c4d33e508ede71fa3eaacf34ff85363e48f3a069c67b70d250c5551f63e1af
   - id: jsonpatcheslib
     version: "1.5.9"
     url: https://moddbcdn.vintagestory.at/jsonpatcheslib_1.5.9_242c72a2d6e120bf678ea8ed6228632b.zip?dl=jsonpatcheslib_1.5.9.zip
     sha256: b6444d3ac519b8466a7c0f397a9c12ceebd9c52e1ce43c1b0f4993e775442a94
   - id: machairodontinae
-    version: "1.1.13"
-    url: https://moddbcdn.vintagestory.at/FotSA-Machairodontin_f42423f2fa79de5326868efc23d85652.zip?dl=FotSA-Machairodontinae-v1.1.13.zip
-    sha256: d6ab10fcb17b8fdb45fc80554859cc9e6578f7d8361783ebb0a9f5001d82a64b
+    version: "1.1.14"
+    url: https://moddbcdn.vintagestory.at/FotSA-Machairodontin_452d66217bf2f7bb86d31c347142e398.zip?dl=FotSA-Machairodontinae-v1.1.14.zip
+    sha256: fa54becf60a3e3594c893aaff9dd6eca13eda35c4fdb95a28792eaef8618ec87
   - id: manidae
     version: "1.0.24"
     url: https://moddbcdn.vintagestory.at/FotSA-Manidae-v1.0.2_9ea3a25bc606c84a7e3c3434163c3913.zip?dl=FotSA-Manidae-v1.0.24.zip
@@ -266,13 +290,13 @@ mods:
     url: https://moddbcdn.vintagestory.at/MaterialNeedsGeology_96da3d705228d448c4708f73b899aa63.zip?dl=MaterialNeedsGeology_2.0.10.zip
     sha256: f682899a2bc95629e662a54617cb5b961d894d1f61961e596192383b0a5391fb
   - id: overhaulliblegacycompat
-    version: "1.2.15"
-    url: https://moddbcdn.vintagestory.at/overhaulliblegacycom_401b32459a02b6405444c25b1ce6c45e.zip?dl=overhaulliblegacycompat_1.2.15.zip
-    sha256: d9cfda41a304f7c8d09ac90159a27c29bed2934193feb22c5dadfa4ee5386de7
-  - id: pantherinae
     version: "1.2.18"
-    url: https://moddbcdn.vintagestory.at/FotSA-Pantherinae-v1_8fa84519bab0bd5c26eedc907f70e3d8.zip?dl=FotSA-Pantherinae-v1.2.18.zip
-    sha256: 05fed854c50e9e69ac682fc937317aeb8609e0b514b4098f7446891c6e0402c1
+    url: https://moddbcdn.vintagestory.at/overhaulliblegacycom_f0665e38a896a5a152b70fe69d8e48ed.zip?dl=overhaulliblegacycompat_1.2.18.zip
+    sha256: a7572e9f992f6afc5edf36d35f2009fec2aa6140ae9806b5121daf93f78b9b3b
+  - id: pantherinae
+    version: "1.2.19"
+    url: https://moddbcdn.vintagestory.at/FotSA-Pantherinae-v1_e3943d79e51086d2825c8e959e7374f9.zip?dl=FotSA-Pantherinae-v1.2.19.zip
+    sha256: 331775506a182aead5bb9d5ae5a62d2f64c695640dc06f673487304d271a94ba
   - id: petai
     version: "5.1.2"
     url: https://moddbcdn.vintagestory.at/petai_v5.1.2_78edf8574cdd816dbe0f41707b7fe978.zip?dl=petai_v5.1.2.zip
@@ -286,37 +310,29 @@ mods:
     url: https://moddbcdn.vintagestory.at/ProspectTogether-2.2_5e358e85f88e3619dd06574cef2b3d9b.zip?dl=ProspectTogether-2.2.1.zip
     sha256: d6ca5a3b198d3635f6a29f8e0003187fa87cbee4fbf71d3f0ac8595083924538
   - id: purposefulstorage
-    version: "2.2.0"
-    url: https://moddbcdn.vintagestory.at/purposefulstorage_2._ea61a32099335a78ed20d2e3f620b8a4.zip?dl=purposefulstorage_2.2.0.zip
-    sha256: eca80dfd938e39e437b56eaa173282b35c7a7bba76deb868581093e6ea18c54e
+    version: "2.3.1"
+    url: https://moddbcdn.vintagestory.at/purposefulstorage_2._c4de3bba529c829a1d797ba3e5f5e80b.zip?dl=purposefulstorage_2.3.1.zip
+    sha256: fdb6edefb5201261e137c447a7a9796a9753bda2753a7aef33f7d5f11278c5d3
   - id: quiversfork
     version: "0.9.32"
     url: https://moddbcdn.vintagestory.at/quiversfork_0.9.32_b0f917146b72a1fb475c1efefb08ad93.zip?dl=quiversfork_0.9.32.zip
     sha256: 2a8f355b9566a67021000a114bd2445f733551ec5c624f508a84e9110bf03362
-  - id: rbmcbofpatch
-    version: "1.0.0"
-    url: https://moddbcdn.vintagestory.at/Rustbound+-+CO+forke_72951069e874a6bbbf71cb7d5aebe451.zip?dl=Rustbound%20-%20CO%20forked%20patch.zip
-    sha256: dd479ab12037001e0cccef44006bac06a03b4860c0a4b22270c65421ecbbf6b2
   - id: rhinocerotidae
     version: "1.0.29"
     url: https://moddbcdn.vintagestory.at/FotSA-Rhinocerotidae_c8df6f30193ae4b89ffe873554197ba8.zip?dl=FotSA-Rhinocerotidae-v1.0.29.zip
     sha256: 757c739da130985fd9c1a9d4cf3205f392c0e7ca9c3af50423fda2ee94230dcc
-  - id: rustboundmagic
-    version: "4.0.7"
-    url: https://moddbcdn.vintagestory.at/rustboundmagic_4.0.7_415425c3785ebf110bb410f729d46bf4.zip?dl=rustboundmagic_4.0.7.zip
-    sha256: ceb596a35aa9baba670aedb9812226fdae690208736147dae39c335f6578773f
   - id: shipwright
-    version: "1.4.1"
-    url: https://moddbcdn.vintagestory.at/shipwright_1.4.1_5cc395753b51926ac8550fd34925f557.zip?dl=shipwright_1.4.1.zip
-    sha256: ddf5c162b81f0010f51eee96fb1f18cb08f8fe64333a607137157f6dd19ef820
+    version: "1.5.1"
+    url: https://moddbcdn.vintagestory.at/shipwright_1.5.1_bcdbee9834481e92d58ac1d17107c4e2.zip?dl=shipwright_1.5.1.zip
+    sha256: 38e426f197553e272efe7e63e5850722f125e0b5a08081359eb841386b1e1736
   - id: sirenia
     version: "1.0.33"
     url: https://moddbcdn.vintagestory.at/FotSA-Sirenia-v1.0.3_10dd5f4ae5bf92c4e4dc2e1072c20e45.zip?dl=FotSA-Sirenia-v1.0.33.zip
     sha256: 84c427cb1438d6a927089cd69cbb84a86fc9a9625e5223a8d8e6c2cb1974a551
   - id: spheniscidae
-    version: "1.0.19"
-    url: https://moddbcdn.vintagestory.at/FotSA-Spheniscidae-v_e5bc45e69966f2b1babc25ae8ff5b0a2.zip?dl=FotSA-Spheniscidae-v1.0.19.zip
-    sha256: 74459afeb65a51f202ff6b0d94cf6bd82927cfddc796ca844668f56134ecf1d4
+    version: "1.0.20"
+    url: https://moddbcdn.vintagestory.at/FotSA-Spheniscidae-v_0e0abf4cb258feaf1c60cbbcb9ab1115.zip?dl=FotSA-Spheniscidae-v1.0.20.zip
+    sha256: 8f6cc91a63256893a614188b0a1c0e48946bc4876643467d27d3c595a28c877b
   - id: stonebakeoven
     version: "1.4.0"
     url: https://moddbcdn.vintagestory.at/stonebakeoven_1.4.0_1c82eed135e1549f06e83f5e73ecfd3b.zip?dl=stonebakeoven_1.4.0.zip
@@ -325,10 +341,10 @@ mods:
     version: "3.6.3"
     url: https://moddbcdn.vintagestory.at/StoneQuarryRepacked._c89a720003f207eb6dbaf754eed0a6b4.zip?dl=StoneQuarryRepacked.3.6.3.zip
     sha256: 930f3370f8d1c8a877d8e6b001e3daf7fbd85bd479c68e69c7755ff5a74d8a53
-  - id: tamablesfotsa
-    version: "0.8.7"
-    url: https://moddbcdn.vintagestory.at/TamablesFOTSA_v0.8.7_d64ac0d0e8cb72757dcfc46cdee56560.zip?dl=TamablesFOTSA_v0.8.7.zip
-    sha256: ddeb5e363f4eb55fbfbb2c204ab137db9c927256f0706c85fd9871092515fb31
+  - id: tackandequipment
+    version: "1.3.0"
+    url: https://moddbcdn.vintagestory.at/equustackandequipmen_a00a2a60e6166cadac09cedcbcea6a3e.zip?dl=equustackandequipment_1.3.0.zip
+    sha256: 67fede0e39d8389349436a091bd929a6500b54824050ca8df0f3a3b6f6010b7a
   - id: terraprety
     version: "7.11.2-pre.1"
     url: https://moddbcdn.vintagestory.at/TerraPrety_7.11.2-pr_465fd46886f53fa886335e34690035ca.zip?dl=TerraPrety_7.11.2-pre.1.zip
@@ -338,29 +354,29 @@ mods:
     url: https://moddbcdn.vintagestory.at/th3dungeon_v1.0.2_1a6469f093995c8f5266b1aa12ac42b6.zip?dl=th3dungeon_v1.0.2.zip
     sha256: 78d8cb83a48e1391befafee14c282f0a768422487c3632c1699d1b6987207940
   - id: thylacinidae
-    version: "0.1.8"
-    url: https://moddbcdn.vintagestory.at/FotSA-Thylacinidae-v_1269cf2d9592eb0c623124506c5d78c4.zip?dl=FotSA-Thylacinidae-v0.1.8.zip
-    sha256: 7f40f7c95958f2b9690836cb29c04ce0bfbcd46222eab809c97caedb49cdb696
+    version: "0.1.9"
+    url: https://moddbcdn.vintagestory.at/FotSA-Thylacinidae-v_404d91b6cf5eac38736f2dff8ed19f41.zip?dl=FotSA-Thylacinidae-v0.1.9.zip
+    sha256: 263c8ab808fbbcd2b3d69fa95761f8a4a754a572febf3e6549064c77ce04d1da
   - id: viverridae
     version: "1.0.11"
     url: https://moddbcdn.vintagestory.at/FotSA-Viverridae-v1._a5623dfcb3523620aa8ac78cb88cc6be.zip?dl=FotSA-Viverridae-v1.0.11.zip
     sha256: b507144d07dec965e387979345cd000a3ec2f903e53cb9a64f8e009e0b5ad303
   - id: vombatidae
-    version: "0.4.8"
-    url: https://moddbcdn.vintagestory.at/FotSA-Vombatidae-v0._94ee471bfd6bc20ac6cc0b3f50295159.zip?dl=FotSA-Vombatidae-v0.4.8.zip
-    sha256: 5479b16b6223e72baf9c4f8d2c818c2b0d65f051956a17be0d254cded6712156
+    version: "0.4.9"
+    url: https://moddbcdn.vintagestory.at/FotSA-Vombatidae-v0._7b73b6164498095a9f4a611428cdfdd6.zip?dl=FotSA-Vombatidae-v0.4.9.zip
+    sha256: 394b72a6c0ace1611cbc4284d8476b4456701b143680981c61ac49069c3737a2
   - id: vsimgui
     version: "1.2.7"
     url: https://moddbcdn.vintagestory.at/vsimgui_1.2.7_930a5532b150476e25ceef6f716182dd.zip?dl=vsimgui_1.2.7.zip
     sha256: 27cb87de02034a97d154ea2052687aa2c015870bd1ed0bb7a01b813fa57558e3
   - id: vsroofing
-    version: "2.1.1"
-    url: https://moddbcdn.vintagestory.at/vsroofing_2.1.1_265d0dabae2052946221f6bb85cdf10d.zip?dl=vsroofing_2.1.1.zip
-    sha256: 8d4cc26db0dd2275537c93e0842c9be220a329c920754c5a4ced8abf49925521
+    version: "2.1.2"
+    url: https://moddbcdn.vintagestory.at/vsroofing_2.1.2_5cfd4687432751511835aceb3cb14f74.zip?dl=vsroofing_2.1.2.zip
+    sha256: afa29374f4136139ab48e724a89ad071f0ffc7a3f523815c1b64aa2fca8bce56
   - id: vsvillage
-    version: "6.0.5"
-    url: https://moddbcdn.vintagestory.at/vsvillage_v6.0.5_db4b766d1494e11b9f23b7bd82d01267.zip?dl=vsvillage_v6.0.5.zip
-    sha256: 9a6901092009f3acb96cccdeeaf7a8dedac00ff9db691956d1b3e3f193ee4771
+    version: "6.2.0"
+    url: https://moddbcdn.vintagestory.at/vsvillage_v6.2.0_806f38a7dcb15fe604a1e9e64efb34b5.zip?dl=vsvillage_v6.2.0.zip
+    sha256: 21c0e42c83d5d138da897c84f94608240697d1b25b95490ff4a8591f43ce100e
   - id: vsvillageaged
     version: "0.0.8"
     url: https://moddbcdn.vintagestory.at/VSVillageAgedv0.0.8_05d0795c21c92e91e5676679902a2a4c.zip?dl=VSVillageAgedv0.0.8.zip
@@ -374,21 +390,21 @@ mods:
     url: https://moddbcdn.vintagestory.at/VSVillageTowersv0.0._2ad99b716ee98f197b57d3086e8845b9.zip?dl=VSVillageTowersv0.0.8.zip
     sha256: 4700c2a76a889f083363de946dd8dd2cb7df4056d6610ec61a54209934627c34
   - id: walkableentities
-    version: "1.0.33"
-    url: https://moddbcdn.vintagestory.at/WalkableEntities_1.0_817494a77ab4dcbd06f52f4bac2bca1f.zip?dl=WalkableEntities_1.0.33.zip
-    sha256: a63b1b3fd3d645ab745503781ac744e5c7f49f05a0a6349143ae39ae94f09418
+    version: "1.0.52"
+    url: https://moddbcdn.vintagestory.at/WalkableEntities_1.0_0d970817ccf456f001918d42ebaacc00.zip?dl=WalkableEntities_1.0.52.zip
+    sha256: a3da112bc1a7d83632a0bfd43f8e2f831ed02eb3d9c05058cdc36477c9b84860
   - id: walkingstick
-    version: "3.0.10"
-    url: https://moddbcdn.vintagestory.at/adventurers-walking-_b16f56f1a035ae58cb6b416e1c0ba943.zip?dl=adventurers-walking-stick-net10_3.0.10.zip
-    sha256: 18f8b31e240cfa1757b5ad2ccf70f6fec07eb668db5fa78fa874bb18b3f0a4c3
+    version: "3.0.12"
+    url: https://moddbcdn.vintagestory.at/adventurers-walking-_128a17eb1ea0a65bb5bfb915ed95045b.zip?dl=adventurers-walking-stick-net10_3.0.12.zip
+    sha256: a20272dd4c711aea684fc97c5f1ebf035793a7ea768929f4390c143eaf02d21e
   - id: watersheds
-    version: "7.0.4"
-    url: https://moddbcdn.vintagestory.at/watersheds_7.0.4_0c2db147c6262bcf6c646e8db54e28fa.zip?dl=watersheds_7.0.4.zip
-    sha256: afcaf578e24d97915ffa488acf1d554e815625e8708a1a4a4a01013b2dd82ce0
+    version: "7.0.6"
+    url: https://moddbcdn.vintagestory.at/watersheds_7.0.6_efaf941cb3a5c39901e98b5cb84f49c5.zip?dl=watersheds_7.0.6.zip
+    sha256: 3e4d339f2d87df2dedadc89d5ce068c3b811a78aceff3c9313e6c532c4f0d865
   - id: weaponpackalphareb
-    version: "2.0.4"
-    url: https://moddbcdn.vintagestory.at/WeaponPackAlphaRebal_2040497e0e4b59f6ccf1dd8a6943e1a3.zip?dl=WeaponPackAlphaRebalanced%202.0.4.zip
-    sha256: fc27716397be62d52d4b17896b802fe2d6e7ff29609ac71184dbe1f09131b14c
+    version: "2.1.0"
+    url: https://moddbcdn.vintagestory.at/WeaponPackAlphaRebal_8411bed50809c963b774bf3068402199.zip?dl=WeaponPackAlphaRebalanced%202.1.0.zip
+    sha256: b90a7ddcf1887ca28b6970dac8bc64a2927423448d3092cbe7e0c89703e4cd99
   - id: windchimes
     version: "1.5.4"
     url: https://moddbcdn.vintagestory.at/windchimes-1.22.0-v1_c8d6f4a96ab497f8ccde27b475ef1b46.zip?dl=windchimes-1.22.0-v1.5.4.zip
