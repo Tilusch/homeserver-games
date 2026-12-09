@@ -52,8 +52,8 @@ podSecurityContext:
 resources:
   requests:
     cpu: "1"
-    memory: 6Gi
+    memory: 8Gi
   limits:
-    memory: 6Gi
+    memory: 10Gi
 
 terminationGracePeriodSeconds: 120

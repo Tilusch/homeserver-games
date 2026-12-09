@@ -14,7 +14,7 @@ renovate.json              # Renovate: image + GitHub Actions updates (images ne
 | Game | Namespace | Connect to | Ports (open in the firewall) | RAM |
 |---|---|---|---|---|
 | Project Zomboid (Build 42) | `project-zomboid` | `tilheini.ch:16261` | 16261/udp, 16262/udp | 16 GiB (limit 18) |
-| Vintage Story 1.22 | `vintage-story` | `tilheini.ch:42421` | 42421/tcp, 42421/udp | 6 GiB |
+| Vintage Story 1.22 | `vintage-story` | `tilheini.ch:42421` | 42421/tcp, 42421/udp | 8 GiB (limit 10) |
 
 Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because the wildcard record points at the server.
 
@@ -119,6 +119,8 @@ An existing world's `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the d
 ### Mods and terrain configuration
 
 On pod creation, the `prepare-mods` init container stages the pack before the game can generate spawn. The lock in `chart/files/vintage-story/mods/mods.lock.json` pins the exact release URL and SHA-256 of each archive. It contains the 81 downloadable mods from the previous server and Terra Prety 7.11.2-pre.1. Vintage Story supplies `game`, `creative` and `survival`.
+
+A fresh 448-block-high world with the full pack peaked at 7.6 GiB resident memory in a local startup test. The server requests 8 GiB and has a 10 GiB limit to leave room during generation. Account for the 8 GiB request when scheduling both game servers on the same node.
 
 The first start needs outbound HTTPS to `moddbcdn.vintagestory.at`. Verified archives live on the data PVC in `.vintage-story-mod-cache/`, with relative links in `Mods/`. Later starts verify the cached files. An interrupted download can be retried, and a checksum mismatch stops startup. An existing manual ZIP with matching bytes is reused, including one with a different filename. If a different manual version conflicts, the init log identifies the file to move outside `Mods/`. Updating the lock prunes obsolete managed links. Manually installed mods stay on the PVC.
 
