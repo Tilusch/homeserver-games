@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Zurich",
+  "schedule": ["before 7am on monday"],
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Game server images: never automerge, an update restarts the server",
+      "matchDatasources": ["docker"],
+      "automerge": false
+    },
+    {
+      "description": "Keep CI actions current without noise",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    }
+  ]
+}
