@@ -5,8 +5,6 @@ image:
 
 # The join password lives in this Secret (key: password), never in Git. See README.
 existingSecret: vintage-story-secrets
-# The private serverconfig.json template, created by hand. See README.
-profileSecret: vintage-story-profile
 
 env:
   GAME_VERSION: "1.22.7"         # bump to update the server; it downloads the new version on start
