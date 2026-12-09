@@ -1,0 +1,33 @@
+{{- /*
+prepare-mods installs the mods from the values and copies files/ModConfig into the data volume,
+then the server starts with the image's own entrypoint. Any change to config.yaml restarts the pod.
+*/ -}}
+{{- define "vintage-story.pod" -}}
+annotations:
+  checksum/config: {{ include (print .Template.BasePath "/config.yaml") . | sha256sum | quote }}
+initContainers:
+  - name: prepare-mods
+    image: {{ include "game-server.image" . | quote }}
+    imagePullPolicy: {{ .Values.image.pullPolicy | default "IfNotPresent" }}
+    command: ["python3", "/opt/vintage-story/prepare-mods.py"]
+    securityContext:
+      allowPrivilegeEscalation: false
+    volumeMounts:
+      - name: config
+        mountPath: /opt/vintage-story
+        readOnly: true
+      - name: data
+        mountPath: /home/vintagestory/data
+volumes:
+  - name: config
+    configMap:
+      name: {{ .Release.Name }}-config
+      items:
+        - key: mods.json
+          path: mods.json
+        {{- range $key, $path := include "vintage-story.files" . | fromYaml }}
+        - key: {{ $key | quote }}
+          path: {{ $path | quote }}
+        {{- end }}
+{{- end }}
+{{- include "game-server.deployment" (dict "root" . "pod" (include "vintage-story.pod" . | fromYaml)) }}

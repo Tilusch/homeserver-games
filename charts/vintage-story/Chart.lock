@@ -1,0 +1,6 @@
+dependencies:
+- name: game-server
+  repository: file://../game-server
+  version: 0.1.0
+digest: sha256:4bc148d47903e36807e7e2c6d5b448a3ad02e86c58e865e1cdaf1a42e7199b4e
+generated: "2026-12-09T15:54:51.050051738Z"

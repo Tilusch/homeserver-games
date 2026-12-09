@@ -1,9 +1,12 @@
 # homeserver-games
 
-Game servers for the k3s homeserver. Every folder in `games/` becomes its own Argo CD Application, through the `games` ApplicationSet in [homeserver-argocd](https://github.com/Tilusch/homeserver-argocd), and lands in its own namespace. All games share one small chart.
+Game servers for the k3s homeserver. Every folder in `games/` becomes its own Argo CD Application, through the `games` ApplicationSet in [homeserver-argocd](https://github.com/Tilusch/homeserver-argocd), and lands in its own namespace. Each game has its own chart in `charts/`. The shared Deployment, PVCs and Service come from the `game-server` library chart, so a game's chart only holds what is specific to it.
 
 ```
-chart/                     # shared chart: Deployment + PVCs + LoadBalancer Service
+charts/
+  game-server/             # library chart: Deployment + PVCs + LoadBalancer Service, used by every game
+  project-zomboid/         # Workshop startup script (files/) and its ConfigMap
+  vintage-story/           # mod installer and mod configs (files/), turned into one ConfigMap
 games/
   project-zomboid/values.yaml   # image, settings, mods, ports, volumes, resources
   vintage-story/values.yaml
@@ -14,7 +17,7 @@ renovate.json              # Renovate: image + GitHub Actions updates (images ne
 | Game | Namespace | Connect to | Ports (open in the firewall) | RAM |
 |---|---|---|---|---|
 | Project Zomboid (Build 42) | `project-zomboid` | `tilheini.ch:16261` | 16261/udp, 16262/udp | 16 GiB (limit 18) |
-| Vintage Story 1.22 | `vintage-story` | `tilheini.ch:42420` | 42420/tcp, 42420/udp | 6 GiB |
+| Vintage Story 1.22 | `vintage-story` | `tilheini.ch:42421` | 42421/tcp, 42421/udp | 8 GiB (limit 10) |
 
 Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because the wildcard record points at the server.
 
@@ -53,6 +56,8 @@ kubectl -n vintage-story create secret generic vintage-story-secrets \
   --from-literal=password='<join password for your friends>'
 ```
 
+This is the only Secret Vintage Story needs. Use a join password with at least one letter: the image writes an all-digit value or `true`/`false` into `serverconfig.json` as a number or boolean.
+
 To read a password later, for example the Zomboid admin password:
 ```bash
 kubectl -n project-zomboid get secret project-zomboid-secrets -o jsonpath='{.data.ADMIN_PASSWORD}' | base64 -d; echo
@@ -89,7 +94,7 @@ kubectl -n project-zomboid logs -f deploy/project-zomboid
 
 ### Linux Workshop filenames
 
-Some Build 42 mods request lowercase paths for mixed-case files. For example, a mod can request `handgunauto.xml` but ship `HandgunAuto.xml`. The Project Zomboid values enable `zomboidWorkshopCaseFix` to create relative lowercase symlinks alongside the original files and directories.
+Some Build 42 mods request lowercase paths for mixed-case files. For example, a mod can request `handgunauto.xml` but ship `HandgunAuto.xml`. Before every start, the Project Zomboid chart creates relative lowercase symlinks alongside the original files and directories.
 
 On every container start, SteamCMD downloads the configured `MOD_IDS` into `/home/steam/zomboid/steamapps/workshop` on the server PVC. The startup script checks Steam's confirmation and installed manifest for each ID, repairs new or changed items, then starts the image's normal entrypoint. Each successful repair gets its own checkpoint in `.pz-casefix-v1/` under the Workshop directory. A missing item or failed repair stops startup and the container retries. The pod logs identify the affected ID.
 
@@ -97,23 +102,46 @@ An existing world's `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the d
 
 ## Vintage Story
 
-- **Settings in Git:** `REGENERATE_CONFIG: "true"` rebuilds `serverconfig.json` from the `env` values on every start, so everything there is managed in Git. Change, push, and the server restarts with the new config.
+- **Settings in Git:** `REGENERATE_CONFIG: "true"` rebuilds `serverconfig.json` from the `env` values on every start, so everything there is managed in Git. The join password comes from `vintage-story-secrets`.
 - **World creation settings** (`worldName`, `playStyle`, map size, `seed`) only matter when the world is first created. Don't change them afterwards.
-- **Admin:** put `/op YourPlayerName` into `startupCommands`. Or run it once by hand:
+- **Admin:** put `/op YourPlayerName` into `startupCommands` in the `env` values. For several admins, separate the commands with `\n` inside double quotes: `"/op Alice\n/op Bob"`. Or run it once by hand:
   ```bash
   kubectl -n vintage-story exec -it deploy/vintage-story -- bash -c "supervisorctl fg vintagestory"
   ```
   Then type `/op YourPlayerName` and detach with Ctrl+C. Output goes to `kubectl logs`.
-- **Mods:** install them in-game with `/moddb install <modname>`, or put the zip files in `/home/vintagestory/data/Mods`, then restart. Mods that change world generation must be in place before the world is first created.
-- **Updating:** bump `GAME_VERSION`. Keep the image tag on `v1.4.x` for Vintage Story 1.22 and newer.
+- **Updating:** bump `GAME_VERSION` and check the `mods` list for compatible releases.
 - **Backups:** daily at 04:00 UTC into `/home/vintagestory/data/Backups`, kept 7 days.
+
+### Mods and terrain configuration
+
+On pod creation, the `prepare-mods` init container stages the pack before the game can generate spawn. The `mods` list in `games/vintage-story/values.yaml` pins the exact release of each mod: `id`, `version`, download `url` and the archive's `sha256`. It currently holds 89 mods, each at its newest release tagged for Vintage Story 1.22. Vintage Story supplies `game`, `creative` and `survival`.
+
+To add or update a mod, copy its download link from mods.vintagestory.at into `url` (write a space in the link as `%20`) and set `sha256` to the archive's checksum (`sha256sum file.zip`). Add the mods it lists as dependencies too. Worldgen mods such as Terra Prety, Watersheds and BetterRuins should only change before a fresh world. The link name in `Mods/` is the URL's `dl=` parameter, or its last path segment, and must end in `.zip`. Helm refuses an entry without `id`, `version`, `url` or a valid `sha256`, so Argo CD shows the error before the pod restarts.
+
+A fresh 448-block-high world with the earlier 82-mod pack peaked at 7.6 GiB resident memory in a local startup test; the current pack hasn't been measured. The server requests 8 GiB and has a 10 GiB limit to leave room during generation. Account for the 8 GiB request when scheduling both game servers on the same node.
+
+The first start needs outbound HTTPS to `moddbcdn.vintagestory.at`. Verified archives live on the data PVC in `.vintage-story-mod-cache/`, with relative links in `Mods/`. Later starts verify the cached files. An interrupted download can be retried, and a checksum mismatch stops startup. An existing manual ZIP with matching bytes is reused, including one with a different filename. If a different manual version conflicts, the init log identifies the file to move outside `Mods/`. Removing or updating a mod in the list prunes its old managed link. Manually installed mods stay on the PVC.
+
+Edit Terra Prety and Watersheds JSON under `charts/vintage-story/files/ModConfig/`. Every file under `charts/vintage-story/files/` goes into the `vintage-story-config` ConfigMap, together with `mods.json` built from the `mods` list, and is mounted at `/opt/vintage-story` with the same relative path. ConfigMap keys can't contain `/`, so nested files use `__` in their key. The init container copies `ModConfig/` into the writable `data/ModConfig/` directory, preserving the nested `Watersheds/Braided`, `Meandering` and `Straight` paths. The ConfigMap checksum triggers a rollout when the mods, configs or scripts change.
+
+```bash
+kubectl -n vintage-story logs deploy/vintage-story -c prepare-mods
+kubectl -n vintage-story logs -f deploy/vintage-story -c server
+```
+
 
 ## Adding a game
 
-1. Create `games/<name>/values.yaml`, using the existing games as templates: image, `env`, `ports`, `volumes`, `resources`, `existingSecret`.
-2. Create its Secret, in namespace `<name>`, if it needs one.
-3. Open its ports in the firewall.
-4. Push. The ApplicationSet picks up the new folder as app `<name>` in namespace `<name>`.
+1. Create the chart `charts/<name>/`. For a plain server, copy `Chart.yaml` and `.helmignore` from another game, change `name` and `description`, then add three one-line templates:
+   - `templates/deployment.yaml`: `{{ include "game-server.deployment" (dict "root" .) }}`
+   - `templates/service.yaml`: `{{ include "game-server.service" . }}`
+   - `templates/pvc.yaml`: `{{ include "game-server.pvcs" . }}`
+
+   Scripts or configs go in `files/` with a ConfigMap template. Pass extra mounts, init containers or a command as `pod` to `game-server.deployment`, as the existing games do. `charts/game-server/templates/_deployment.tpl` lists the options.
+2. Create `games/<name>/values.yaml`, using the existing games as templates: image, `env`, `ports`, `volumes`, `resources`, `existingSecret`.
+3. Create its Secret, in namespace `<name>`, if it needs one.
+4. Open its ports in the firewall.
+5. Push. The ApplicationSet picks up the new folder as app `<name>` in namespace `<name>`, rendered from `charts/<name>`.
 
 Use port numbers that aren't already used on the node. Each port can only be bound once on the public IP.
 
@@ -149,5 +177,10 @@ Each Service's `EXTERNAL-IP` should be the server IP, `167.114.208.190`.
 ## Local preview
 
 ```bash
-helm template project-zomboid ./chart -n project-zomboid -f games/project-zomboid/values.yaml
+helm dependency build charts/project-zomboid
 ```
+```bash
+helm template project-zomboid charts/project-zomboid -n project-zomboid -f games/project-zomboid/values.yaml
+```
+
+`helm dependency build` copies the `game-server` library into `charts/<game>/charts/`, which Git ignores. Argo CD runs it by itself.

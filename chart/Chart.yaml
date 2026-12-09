@@ -1,5 +1,0 @@
-apiVersion: v2
-name: game-server
-description: Generic single-pod game server (Deployment + persistent volumes + LoadBalancer service) used by every game in games/
-type: application
-version: 0.1.0

@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 
 REPO = Path(__file__).resolve().parents[1]
-SCRIPT = REPO / "chart/files/zomboid-workshop.py"
+SCRIPT = REPO / "charts/project-zomboid/files/start.py"
 spec = importlib.util.spec_from_file_location("workshop", SCRIPT)
 workshop = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(workshop)
@@ -145,8 +145,10 @@ class WorkshopStartup(unittest.TestCase):
 @unittest.skipUnless(shutil.which("helm"), "Helm is required for the chart wiring test")
 class WorkshopChart(unittest.TestCase):
     def render(self, game):
+        chart = REPO / "charts" / game
+        subprocess.run(["helm", "dependency", "build", str(chart)], check=True, capture_output=True)
         manifest = subprocess.check_output(
-            ["helm", "template", game, str(REPO / "chart"), "-f", str(REPO / "games" / game / "values.yaml")]
+            ["helm", "template", game, str(chart), "-f", str(REPO / "games" / game / "values.yaml")]
         )
         documents = subprocess.check_output(["yq", "-N", "-o=json", "-I=0", ".", "-"], input=manifest)
         return [json.loads(line) for line in documents.splitlines() if line.strip()]

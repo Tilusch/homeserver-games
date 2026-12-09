@@ -21,6 +21,8 @@ jobs:
           for dir in games/*/; do
             game=$(basename "$dir")
             echo "::group::$game"
-            helm template "$game" ./chart -n "$game" -f "$dir/values.yaml" > /dev/null
+            helm dependency build "charts/$game"
+            helm lint "charts/$game" -f "$dir/values.yaml"
+            helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml" > /dev/null
             echo "::endgroup::"
           done

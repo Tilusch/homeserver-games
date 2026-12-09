@@ -1,0 +1,9 @@
+apiVersion: v2
+name: project-zomboid
+description: Project Zomboid server that prepares Linux-safe Workshop filenames before every start
+type: application
+version: 0.1.0
+dependencies:
+  - name: game-server
+    version: 0.1.0
+    repository: file://../game-server
