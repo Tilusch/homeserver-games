@@ -245,6 +245,10 @@ mods:
     version: "1.2.17"
     url: https://moddbcdn.vintagestory.at/Footprints-v1.2.17_35ec86092fb372cec511aaad4e36855d.zip?dl=Footprints-v1.2.17.zip
     sha256: 260188725531b1aaf80fe130c3f36fdf509dafee920cded598452eec95d4f008
+  - id: fotsabutcheringcompat
+    version: "0.5.0"
+    url: https://moddbcdn.vintagestory.at/FotSAButcheringCompa_7b1597418f4fa044bbc09a1098e4ee90.zip?dl=FotSAButcheringCompat_0.5.0.zip
+    sha256: a46827c915df6f83cd83afd93961a3609cdc36c9d73777cca4a56c4be92b53a7
   - id: fromgoldencombs
     version: "2.1.0"
     url: https://moddbcdn.vintagestory.at/FromGoldenCombs-1.22_c354c354291c59cabd3d5052c5270d46.zip?dl=FromGoldenCombs-1.22-v2.1.0.zip
@@ -317,6 +321,10 @@ mods:
     version: "0.9.32"
     url: https://moddbcdn.vintagestory.at/quiversfork_0.9.32_b0f917146b72a1fb475c1efefb08ad93.zip?dl=quiversfork_0.9.32.zip
     sha256: 2a8f355b9566a67021000a114bd2445f733551ec5c624f508a84e9110bf03362
+  - id: quiverstexturefix
+    version: "1.0.1"
+    url: https://moddbcdn.vintagestory.at/quiverstexturefix_1._5d2d17c85e9ad407f4bb779bdfc92c28.zip?dl=quiverstexturefix_1.0.1.zip
+    sha256: b0831d89749778e20e9dbb73ab8f4c7a7e7339df433fbc9911d3303bed494d83
   - id: rhinocerotidae
     version: "1.0.29"
     url: https://moddbcdn.vintagestory.at/FotSA-Rhinocerotidae_c8df6f30193ae4b89ffe873554197ba8.zip?dl=FotSA-Rhinocerotidae-v1.0.29.zip
@@ -413,3 +421,7 @@ mods:
     version: "5.0.1"
     url: https://moddbcdn.vintagestory.at/wolftaming_v5.0.1_dac44930c722c70ce0f3c9bf99f979dd.zip?dl=wolftaming_v5.0.1.zip
     sha256: 8b61827def64e122d7b64bf338513f8995342a1786721d29cce26cb070d8c455
+  - id: zombpspatch
+    version: "2.7.1"
+    url: https://moddbcdn.vintagestory.at/Zombs-Purposeful-Sto_38a930ce6f0a587d2a4e9d80ee904dfa.zip?dl=Zombs-Purposeful-Storage-Weapon-Patches-2.7.1.zip
+    sha256: f028bb61e0c799ad65a9a3fe55fc38d12352d945258454adbad5f964dd02d093

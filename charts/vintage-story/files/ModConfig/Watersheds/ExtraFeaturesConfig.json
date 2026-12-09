@@ -46,6 +46,6 @@
   "StreamFishSpawnDescription": "Configuration for spawning extra fish in streams.",
   "StreamsMoveWaterWheels": true,
   "StreamsMoveWaterWheelsDescription": "When enabled, stream water blocks count as flowing water for powering waterwheels.",
-  "StreamWaterPowersWheelsLikeRapids": true,
+  "StreamWaterPowersWheelsLikeRapids": false,
   "StreamWaterPowersWheelsLikeRapidsDescription": "When false, the waterwheels have weak power on the sources/thin areas of streams, and have more power near the stream mouths/wide areas.<br>When this is true, all stream water powers wheels at the same power as rapids.<br>The rapids are still the best, by default they spawn on waterfalls (determined by another config)."
 }
