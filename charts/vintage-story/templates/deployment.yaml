@@ -1,7 +1,6 @@
 {{- /*
-prepare-mods installs the mods from the values and copies files/ModConfig into the data volume.
-start.sh fills the server template from profileSecret, then hands over to the image's entrypoint.
-Any change to config.yaml restarts the pod.
+prepare-mods installs the mods from the values and copies files/ModConfig into the data volume,
+then the server starts with the image's own entrypoint. Any change to config.yaml restarts the pod.
 */ -}}
 {{- define "vintage-story.pod" -}}
 annotations:
@@ -19,18 +18,6 @@ initContainers:
         readOnly: true
       - name: data
         mountPath: /home/vintagestory/data
-{{- if .Values.profileSecret }}
-command: ["/bin/bash", "/opt/vintage-story/start.sh"]
-{{- end }}
-volumeMounts:
-  - name: config
-    mountPath: /opt/vintage-story
-    readOnly: true
-  {{- if .Values.profileSecret }}
-  - name: profile
-    mountPath: /home/vintagestory/profile
-    readOnly: true
-  {{- end }}
 volumes:
   - name: config
     configMap:
@@ -42,13 +29,5 @@ volumes:
         - key: {{ $key | quote }}
           path: {{ $path | quote }}
         {{- end }}
-  {{- with .Values.profileSecret }}
-  - name: profile
-    secret:
-      secretName: {{ . | quote }}
-      items:
-        - key: serverconfig.json
-          path: serverconfig.json
-  {{- end }}
 {{- end }}
 {{- include "game-server.deployment" (dict "root" . "pod" (include "vintage-story.pod" . | fromYaml)) }}

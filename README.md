@@ -6,7 +6,7 @@ Game servers for the k3s homeserver. Every folder in `games/` becomes its own Ar
 charts/
   game-server/             # library chart: Deployment + PVCs + LoadBalancer Service, used by every game
   project-zomboid/         # Workshop startup script (files/) and its ConfigMap
-  vintage-story/           # mod installer, start script and mod configs (files/), turned into one ConfigMap
+  vintage-story/           # mod installer and mod configs (files/), turned into one ConfigMap
 games/
   project-zomboid/values.yaml   # image, settings, mods, ports, volumes, resources
   vintage-story/values.yaml
@@ -56,14 +56,7 @@ kubectl -n vintage-story create secret generic vintage-story-secrets \
   --from-literal=password='<join password for your friends>'
 ```
 
-Vintage Story also uses the private server template in the `vintage-story-profile` Secret.
-Create it before syncing the Vintage Story Application. If you already installed the private world profile, its existing `serverconfig.json` key works as-is.
-
-```bash
-kubectl -n vintage-story create secret generic vintage-story-profile \
-  --from-file=serverconfig.json=/path/to/serverconfig.template.json \
-  --dry-run=client -o yaml | kubectl -n vintage-story apply --server-side -f -
-```
+This is the only Secret Vintage Story needs. Use a join password with at least one letter: the image writes an all-digit value or `true`/`false` into `serverconfig.json` as a number or boolean.
 
 To read a password later, for example the Zomboid admin password:
 ```bash
@@ -109,9 +102,9 @@ An existing world's `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the d
 
 ## Vintage Story
 
-- **Server settings:** `REGENERATE_CONFIG: "true"` rebuilds the private world template with the Helm environment overrides on every container start. The server identity comes from the data PVC and the join password comes from `vintage-story-secrets`. Restart the Deployment after updating the template Secret.
+- **Settings in Git:** `REGENERATE_CONFIG: "true"` rebuilds `serverconfig.json` from the `env` values on every start, so everything there is managed in Git. The join password comes from `vintage-story-secrets`.
 - **World creation settings** (`worldName`, `playStyle`, map size, `seed`) only matter when the world is first created. Don't change them afterwards.
-- **Admin:** put `/op YourPlayerName` into `startupCommands`. Or run it once by hand:
+- **Admin:** put `/op YourPlayerName` into `startupCommands` in the `env` values. For several admins, separate the commands with `\n` inside double quotes: `"/op Alice\n/op Bob"`. Or run it once by hand:
   ```bash
   kubectl -n vintage-story exec -it deploy/vintage-story -- bash -c "supervisorctl fg vintagestory"
   ```
