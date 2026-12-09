@@ -15,13 +15,21 @@ env:
   serverDescription: ""
   advertiseServer: "true"        # listed in the public server list (still needs the password)
   maxPlayers: "16"
-  # World creation settings: only used when the world is first created. Don't change them afterwards.
-  worldName: "jonasservers"
+  welcomeMessage: "Welcome {0}, may you survive well and prosper. Fuck you"
+  # World creation settings, taken from the old JonasServerModded world. Settings not listed here
+  # matched the image's defaults. Only used when the world is first created. Don't change them afterwards.
+  worldName: "JonasServerModded"
+  seed: "1558330730"
+  mapSizeY: "448"                # world height
   playStyle: "surviveandbuild"
-  playStyleLangCode: "preset-surviveandbuild"
+  playStyleLangCode: "surviveandbuild-bands"
   gameMode: "survival"
-  # Admin rights: put your in-game player name here, e.g. "/op MyPlayerName". Several: "/op Alice\n/op Bob"
-  startupCommands: ""
+  upheavelCommonness: "0"
+  landformScale: "3"
+  polarEquatorDistance: "50000"
+  classExclusiveRecipes: "false"
+  # Admin rights. Several: "/op Alice\n/op Bob"
+  startupCommands: "/op TheMomentum"
   BACKUP_CRON_SCHEDULE: "0 4 * * *"
   BACKUP_RETENTION_DAYS: "7"
   port: "42421"
