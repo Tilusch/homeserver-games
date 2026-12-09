@@ -1,0 +1,24 @@
+name: helm-template
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: azure/setup-helm@v4
+      - name: Render every game
+        run: |
+          for dir in games/*/; do
+            game=$(basename "$dir")
+            echo "::group::$game"
+            helm template "$game" ./chart -n "$game" -f "$dir/values.yaml" > /dev/null
+            echo "::endgroup::"
+          done

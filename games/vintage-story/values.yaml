@@ -1,0 +1,56 @@
+# Vintage Story, image: https://github.com/jsknnr/vintage-story-server
+image:
+  repository: sknnr/vintage-story-server
+  tag: v1.4.1                    # image 1.4.x = Vintage Story >= 1.22
+
+# The join password lives in this Secret (key: password), never in Git. See README.
+existingSecret: vintage-story-secrets
+
+env:
+  GAME_VERSION: "1.22.7"         # bump to update the server; it downloads the new version on start
+  GAME_BRANCH: "stable"
+  # Rebuild serverconfig.json from these variables on every start, so Git stays the source of truth.
+  REGENERATE_CONFIG: "true"
+  serverName: "Tilheini Vintage Story"
+  serverDescription: ""
+  advertiseServer: "true"        # listed in the public server list (still needs the password)
+  maxPlayers: "16"
+  # World creation settings: only used when the world is first created. Don't change them afterwards.
+  worldName: "Tilheini"
+  playStyle: "surviveandbuild"
+  playStyleLangCode: "preset-surviveandbuild"
+  gameMode: "survival"
+  # Admin rights: put your in-game player name here, e.g. "/op MyPlayerName"
+  startupCommands: ""
+  BACKUP_CRON_SCHEDULE: "0 4 * * *"
+  BACKUP_RETENTION_DAYS: "7"
+
+ports:
+  - name: game-tcp
+    port: 42420
+    protocol: TCP
+  - name: game-udp
+    port: 42420
+    protocol: UDP
+
+volumes:
+  - name: server                 # game binaries (re-downloadable)
+    mountPath: /home/vintagestory/server
+    size: 5Gi
+  - name: data                   # config, saves, mods, backups
+    mountPath: /home/vintagestory/data
+    size: 30Gi
+
+podSecurityContext:
+  runAsUser: 10000
+  runAsGroup: 10000
+  fsGroup: 10000
+
+resources:
+  requests:
+    cpu: "1"
+    memory: 6Gi
+  limits:
+    memory: 6Gi
+
+terminationGracePeriodSeconds: 120
