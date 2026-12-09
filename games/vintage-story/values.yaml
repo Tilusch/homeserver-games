@@ -3,8 +3,6 @@ image:
   repository: sknnr/vintage-story-server
   tag: v1.4.1                    # image 1.4.x = Vintage Story >= 1.22
 
-# The join password lives in this Secret (key: password), never in Git. See README.
-existingSecret: vintage-story-secrets
 
 env:
   GAME_VERSION: "1.22.7"         # bump to update the server; it downloads the new version on start
