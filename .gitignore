@@ -1,0 +1,2 @@
+# helm dependency build output
+charts/*/charts/

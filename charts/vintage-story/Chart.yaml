@@ -1,0 +1,9 @@
+apiVersion: v2
+name: vintage-story
+description: Vintage Story server with a pinned mod pack and terrain configs installed before every start
+type: application
+version: 0.1.0
+dependencies:
+  - name: game-server
+    version: 0.1.0
+    repository: file://../game-server

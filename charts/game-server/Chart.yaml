@@ -1,0 +1,5 @@
+apiVersion: v2
+name: game-server
+description: Shared Deployment, PVCs and LoadBalancer Service for the game charts in charts/
+type: library
+version: 0.1.0

@@ -1,4 +1,4 @@
-"""Stage a locked Vintage Story mod pack and its writable config files."""
+"""Install the Vintage Story mods from the chart values and copy the mod configs into the data volume."""
 
 import fcntl
 import hashlib
@@ -9,6 +9,7 @@ import re
 import shutil
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -20,6 +21,13 @@ HASH = re.compile(r"[0-9a-f]{64}")
 def file_hash(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def archive_name(url):
+    """The download's filename: the dl= parameter of moddbcdn links, otherwise the last path segment."""
+    parts = urllib.parse.urlsplit(url)
+    names = urllib.parse.parse_qs(parts.query).get("dl") or [urllib.parse.unquote(parts.path).rsplit("/", 1)[-1]]
+    return names[0]
 
 
 def managed_link(path):
@@ -61,10 +69,10 @@ def manual_mods(mods, pins):
             if pin["id"] in found:
                 raise ValueError(f"Duplicate manual copies: {found[pin['id']]} and {path}")
             if path.name in by_name and by_name[path.name] != pin:
-                raise ValueError(f"{path} has another locked mod's filename")
+                raise ValueError(f"{path} has another listed mod's filename")
             found[pin["id"]] = path
         elif path.name in by_name or ((path.is_dir() or path.suffix.lower() == ".zip") and mod_id(path) in ids):
-            raise ValueError(f"Manual mod conflicts with the lock: {path}. Move it outside Mods and retry.")
+            raise ValueError(f"Manual mod conflicts with the mods list: {path}. Move it outside Mods and retry.")
     return found
 
 
@@ -88,13 +96,13 @@ def cache_mod(pin, cache):
 
 
 def install_mods(mods, cache, pins):
+    for pin in pins:
+        name = pin["filename"] = archive_name(pin["url"])
+        if Path(name).name != name or not name.lower().endswith(".zip") or not HASH.fullmatch(pin["sha256"]):
+            raise ValueError(f"Invalid mod entry for {pin['id']}: needs a .zip download name and a SHA-256")
     names = [p["filename"] for p in pins]
     if len(set(names)) != len(pins) or len({p["id"] for p in pins}) != len(pins):
-        raise ValueError("Duplicate filename or mod ID in mods.lock.json")
-    for pin in pins:
-        name = pin["filename"]
-        if Path(name).name != name or not name.lower().endswith(".zip") or not HASH.fullmatch(pin["sha256"]):
-            raise ValueError(f"Invalid lock entry for {pin['id']}")
+        raise ValueError("Duplicate download name or mod ID in the mods list")
 
     existing = manual_mods(mods, pins)
     # Validate all downloads before changing the active pack. Completed ZIPs
@@ -137,7 +145,7 @@ def install_configs(source, destination):
 
 
 def prepare(source, data):
-    pins = json.loads((source / "mods.lock.json").read_text())
+    pins = json.loads((source / "mods.json").read_text())
     mods = data / "Mods"
     cache = data / CACHE
     mods.mkdir(parents=True, exist_ok=True)

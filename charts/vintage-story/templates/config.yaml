@@ -1,0 +1,18 @@
+{{- /* One ConfigMap: the files under files/, plus mods.json built from the mods list in the values. */ -}}
+{{- range $i, $mod := .Values.mods }}
+{{- if not (and $mod.id $mod.version $mod.url (regexMatch "^[0-9a-f]{64}$" (toString $mod.sha256))) }}
+{{- fail (printf "mods[%d] (%v) needs id, version, url and a lowercase hex sha256" $i ($mod.id | default "?")) }}
+{{- end }}
+{{- end }}
+{{- $data := dict "mods.json" (toPrettyJson (.Values.mods | default list)) }}
+{{- range $key, $path := include "vintage-story.files" . | fromYaml }}
+{{- $_ := set $data $key ($.Files.Get (printf "files/%s" $path)) }}
+{{- end -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  labels:
+    {{- include "game-server.labels" . | nindent 4 }}
+data:
+  {{- toYaml $data | nindent 2 }}

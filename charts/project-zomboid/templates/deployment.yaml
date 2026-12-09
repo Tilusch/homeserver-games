@@ -1,0 +1,15 @@
+{{- /* start.py repairs Workshop filename case, then hands over to the image's entrypoint. See README. */ -}}
+{{- define "project-zomboid.pod" -}}
+annotations:
+  checksum/zomboid-workshop: {{ .Files.Get "files/start.py" | sha256sum | quote }}
+command: ["python3", "/opt/zomboid-workshop/start.py"]
+volumeMounts:
+  - name: workshop-startup
+    mountPath: /opt/zomboid-workshop
+    readOnly: true
+volumes:
+  - name: workshop-startup
+    configMap:
+      name: {{ .Release.Name }}-workshop-startup
+{{- end }}
+{{- include "game-server.deployment" (dict "root" . "pod" (include "project-zomboid.pod" . | fromYaml)) }}
