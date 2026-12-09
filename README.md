@@ -14,7 +14,7 @@ renovate.json              # Renovate: image + GitHub Actions updates (images ne
 | Game | Namespace | Connect to | Ports (open in the firewall) | RAM |
 |---|---|---|---|---|
 | Project Zomboid (Build 42) | `project-zomboid` | `tilheini.ch:16261` | 16261/udp, 16262/udp | 16 GiB (limit 18) |
-| Vintage Story 1.22 | `vintage-story` | `tilheini.ch:42420` | 42420/tcp, 42420/udp | 6 GiB |
+| Vintage Story 1.22 | `vintage-story` | `tilheini.ch:42421` | 42421/tcp, 42421/udp | 6 GiB |
 
 Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because the wildcard record points at the server.
 
@@ -51,6 +51,15 @@ kubectl create namespace vintage-story
 ```bash
 kubectl -n vintage-story create secret generic vintage-story-secrets \
   --from-literal=password='<join password for your friends>'
+```
+
+Vintage Story also uses the private server template in the `vintage-story-profile` Secret.
+Create it before syncing the Vintage Story Application. If you already installed the private world profile, its existing `serverconfig.json` key works as-is.
+
+```bash
+kubectl -n vintage-story create secret generic vintage-story-profile \
+  --from-file=serverconfig.json=/path/to/serverconfig.template.json \
+  --dry-run=client -o yaml | kubectl -n vintage-story apply --server-side -f -
 ```
 
 To read a password later, for example the Zomboid admin password:
@@ -97,16 +106,29 @@ An existing world's `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the d
 
 ## Vintage Story
 
-- **Settings in Git:** `REGENERATE_CONFIG: "true"` rebuilds `serverconfig.json` from the `env` values on every start, so everything there is managed in Git. Change, push, and the server restarts with the new config.
+- **Server settings:** `REGENERATE_CONFIG: "true"` rebuilds the private world template with the Helm environment overrides on every container start. The server identity comes from the data PVC and the join password comes from `vintage-story-secrets`. Restart the Deployment after updating the template Secret.
 - **World creation settings** (`worldName`, `playStyle`, map size, `seed`) only matter when the world is first created. Don't change them afterwards.
 - **Admin:** put `/op YourPlayerName` into `startupCommands`. Or run it once by hand:
   ```bash
   kubectl -n vintage-story exec -it deploy/vintage-story -- bash -c "supervisorctl fg vintagestory"
   ```
   Then type `/op YourPlayerName` and detach with Ctrl+C. Output goes to `kubectl logs`.
-- **Mods:** install them in-game with `/moddb install <modname>`, or put the zip files in `/home/vintagestory/data/Mods`, then restart. Mods that change world generation must be in place before the world is first created.
-- **Updating:** bump `GAME_VERSION`. Keep the image tag on `v1.4.x` for Vintage Story 1.22 and newer.
+- **Updating:** bump `GAME_VERSION` and review the mod lock for compatibility.
 - **Backups:** daily at 04:00 UTC into `/home/vintagestory/data/Backups`, kept 7 days.
+
+### Mods and terrain configuration
+
+On pod creation, the `prepare-mods` init container stages the pack before the game can generate spawn. The lock in `chart/files/vintage-story/mods/mods.lock.json` pins the exact release URL and SHA-256 of each archive. It contains the 81 downloadable mods from the previous server and Terra Prety 7.11.2-pre.1. Vintage Story supplies `game`, `creative` and `survival`.
+
+The first start needs outbound HTTPS to `moddbcdn.vintagestory.at`. Verified archives live on the data PVC in `.vintage-story-mod-cache/`, with relative links in `Mods/`. Later starts verify the cached files. An interrupted download can be retried, and a checksum mismatch stops startup. An existing manual ZIP with matching bytes is reused, including one with a different filename. If a different manual version conflicts, the init log identifies the file to move outside `Mods/`. Updating the lock prunes obsolete managed links. Manually installed mods stay on the PVC.
+
+Edit Terra Prety and Watersheds JSON under `chart/files/vintage-story/mods/ModConfig/`. The chart renders the files into the `vintage-story-mods` ConfigMap. The init container copies them into the writable `data/ModConfig/` directory, preserving the nested `Watersheds/Braided`, `Meandering` and `Straight` paths. The ConfigMap checksum triggers a rollout when the lock or settings change.
+
+```bash
+kubectl -n vintage-story logs deploy/vintage-story -c prepare-mods
+kubectl -n vintage-story logs -f deploy/vintage-story -c server
+```
+
 
 ## Adding a game
 

@@ -5,6 +5,8 @@ image:
 
 # The join password lives in this Secret (key: password), never in Git. See README.
 existingSecret: vintage-story-secrets
+vintageStoryProfileSecret: vintage-story-profile
+vintageStoryMods: true
 
 env:
   GAME_VERSION: "1.22.7"         # bump to update the server; it downloads the new version on start
@@ -24,8 +26,7 @@ env:
   startupCommands: ""
   BACKUP_CRON_SCHEDULE: "0 4 * * *"
   BACKUP_RETENTION_DAYS: "7"
-  port: 42421
-
+  port: "42421"
 
 ports:
   - name: game-tcp

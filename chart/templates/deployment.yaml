@@ -15,9 +15,14 @@ spec:
     metadata:
       labels:
         {{- include "game.selectorLabels" . | nindent 8 }}
-      {{- if .Values.zomboidWorkshopCaseFix }}
+      {{- if or .Values.zomboidWorkshopCaseFix .Values.vintageStoryMods }}
       annotations:
+        {{- if .Values.zomboidWorkshopCaseFix }}
         checksum/zomboid-workshop: {{ .Files.Get "files/zomboid-workshop.py" | sha256sum | quote }}
+        {{- end }}
+        {{- if .Values.vintageStoryMods }}
+        checksum/vintage-story-mods: {{ include (print $.Template.BasePath "/vintage-story-mods.yaml") . | sha256sum | quote }}
+        {{- end }}
       {{- end }}
     spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
@@ -25,12 +30,32 @@ spec:
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- if .Values.vintageStoryMods }}
+      initContainers:
+        - name: prepare-mods
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python3", "/opt/vintage-story-mods/prepare.py"]
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: vintage-story-mods
+              mountPath: /opt/vintage-story-mods
+              readOnly: true
+            - name: data
+              mountPath: /home/vintagestory/data
+      {{- end }}
       containers:
         - name: server
           image: "{{ required "image.repository is required" .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           {{- if .Values.zomboidWorkshopCaseFix }}
           command: ["python3", "/opt/zomboid-workshop/start.py"]
+          {{- else if .Values.vintageStoryProfileSecret }}
+          command: ["/bin/bash", "-c"]
+          args:
+            - |-
+              {{- .Files.Get "files/vintage-story/start.sh" | nindent 14 }}
           {{- end }}
           {{- with .Values.env }}
           env:
@@ -61,6 +86,11 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           volumeMounts:
+            {{- if .Values.vintageStoryProfileSecret }}
+            - name: vintage-story-profile
+              mountPath: /home/vintagestory/profile
+              readOnly: true
+            {{- end }}
             {{- if .Values.zomboidWorkshopCaseFix }}
             - name: workshop-startup
               mountPath: /opt/zomboid-workshop
@@ -71,6 +101,25 @@ spec:
               mountPath: {{ .mountPath }}
             {{- end }}
       volumes:
+        {{- if .Values.vintageStoryMods }}
+        - name: vintage-story-mods
+          configMap:
+            name: {{ .Release.Name }}-mods
+            items:
+              {{- range $path, $_ := .Files.Glob "files/vintage-story/mods/{prepare.py,mods.lock.json,ModConfig/**.json}" }}
+              {{- $relative := trimPrefix "files/vintage-story/mods/" $path }}
+              - key: {{ $relative | replace "/" "__" | quote }}
+                path: {{ $relative | quote }}
+              {{- end }}
+        {{- end }}
+        {{- if .Values.vintageStoryProfileSecret }}
+        - name: vintage-story-profile
+          secret:
+            secretName: {{ .Values.vintageStoryProfileSecret | quote }}
+            items:
+              - key: serverconfig.json
+                path: serverconfig.json
+        {{- end }}
         {{- if .Values.zomboidWorkshopCaseFix }}
         - name: workshop-startup
           configMap:

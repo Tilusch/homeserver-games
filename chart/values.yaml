@@ -13,6 +13,11 @@ env: {}
 # Prepare Linux-compatible Workshop paths before starting Project Zomboid.
 zomboidWorkshopCaseFix: false
 
+# Install the locked Vintage Story mod pack and its terrain configuration on the data PVC.
+vintageStoryMods: false
+# Optional Secret with the serverconfig.json template used for regeneration.
+vintageStoryProfileSecret: ""
+
 # Name of a Secret whose keys are loaded as environment variables (passwords).
 # Created by hand, never in Git. The pod doesn't start until it exists.
 existingSecret: ""
