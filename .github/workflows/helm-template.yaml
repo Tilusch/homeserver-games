@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: azure/setup-helm@v4
+      - name: Test Project Zomboid Workshop startup
+        run: python3 -B -m unittest discover -s tests -v
       - name: Render every game
         run: |
           for dir in games/*/; do

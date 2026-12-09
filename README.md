@@ -65,7 +65,7 @@ kubectl -n project-zomboid rollout restart deploy/project-zomboid
 
 ### 3. Push
 
-Once this repo and `apps/games.yaml` in homeserver-argocd are pushed, Argo CD creates one app per game. The first Zomboid start takes a while: it downloads the server, then every workshop mod, then generates the world.
+Once this repo and `apps/games.yaml` in homeserver-argocd are pushed, Argo CD creates one app per game. On first start Zomboid downloads and prepares the Workshop mods, installs the server, then generates the world.
 
 ```bash
 kubectl -n project-zomboid logs -f deploy/project-zomboid
@@ -86,6 +86,14 @@ kubectl -n project-zomboid logs -f deploy/project-zomboid
   - Removing a mod from a running world can break saves. Back up `data` first.
 - **Admin:** log in in-game with username `admin` and the `ADMIN_PASSWORD` from the Secret.
 - **Shutdown:** the server saves and quits through RCON inside the pod. RCON isn't exposed to the internet.
+
+### Linux Workshop filenames
+
+Some Build 42 mods request lowercase paths for mixed-case files. For example, a mod can request `handgunauto.xml` but ship `HandgunAuto.xml`. The Project Zomboid values enable `zomboidWorkshopCaseFix` to create relative lowercase symlinks alongside the original files and directories.
+
+On every container start, SteamCMD downloads the configured `MOD_IDS` into `/home/steam/zomboid/steamapps/workshop` on the server PVC. The startup script checks Steam's confirmation and installed manifest for each ID, repairs new or changed items, then starts the image's normal entrypoint. Each successful repair gets its own checkpoint in `.pz-casefix-v1/` under the Workshop directory. A missing item or failed repair stops startup and the container retries. The pod logs identify the affected ID.
+
+An existing world's `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. If you deliberately used `DoLuaChecksum=false`, keep that setting when migrating the INI. It disables client Lua consistency checks. For background on the filename issue, see the [Build 42 Linux report](https://theindiestone.com/forums/topic/89577-4213-regression-in-build-4213-linux-filename-case-sensitivity-issue-works-in-4178/).
 
 ## Vintage Story
 

@@ -4,6 +4,8 @@ image:
   repository: sknnr/zomboid-dedicated-server
   tag: v1.1.1
 
+zomboidWorkshopCaseFix: true
+
 # Passwords live in this Secret (keys ADMIN_PASSWORD, SERVER_PASSWORD, RCON_PASSWORD), never in Git. See README.
 existingSecret: project-zomboid-secrets
 

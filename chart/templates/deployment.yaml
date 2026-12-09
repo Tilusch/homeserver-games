@@ -15,6 +15,10 @@ spec:
     metadata:
       labels:
         {{- include "game.selectorLabels" . | nindent 8 }}
+      {{- if .Values.zomboidWorkshopCaseFix }}
+      annotations:
+        checksum/zomboid-workshop: {{ .Files.Get "files/zomboid-workshop.py" | sha256sum | quote }}
+      {{- end }}
     spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- with .Values.podSecurityContext }}
@@ -25,6 +29,9 @@ spec:
         - name: server
           image: "{{ required "image.repository is required" .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.zomboidWorkshopCaseFix }}
+          command: ["python3", "/opt/zomboid-workshop/start.py"]
+          {{- end }}
           {{- with .Values.env }}
           env:
             {{- range $name, $value := . }}
@@ -54,11 +61,21 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           volumeMounts:
+            {{- if .Values.zomboidWorkshopCaseFix }}
+            - name: workshop-startup
+              mountPath: /opt/zomboid-workshop
+              readOnly: true
+            {{- end }}
             {{- range .Values.volumes }}
             - name: {{ .name }}
               mountPath: {{ .mountPath }}
             {{- end }}
       volumes:
+        {{- if .Values.zomboidWorkshopCaseFix }}
+        - name: workshop-startup
+          configMap:
+            name: {{ .Release.Name }}-workshop-startup
+        {{- end }}
         {{- range .Values.volumes }}
         - name: {{ .name }}
           persistentVolumeClaim:

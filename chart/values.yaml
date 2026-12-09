@@ -10,6 +10,9 @@ image:
 # A list value is joined with ";" (handy for long mod lists): [ 'a', 'b' ] -> "a;b"
 env: {}
 
+# Prepare Linux-compatible Workshop paths before starting Project Zomboid.
+zomboidWorkshopCaseFix: false
+
 # Name of a Secret whose keys are loaded as environment variables (passwords).
 # Created by hand, never in Git. The pod doesn't start until it exists.
 existingSecret: ""
