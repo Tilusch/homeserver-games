@@ -56,6 +56,8 @@ kubectl -n vintage-story create secret generic vintage-story-secrets \
   --from-literal=password='<join password for your friends>'
 ```
 
+This is the only Secret Vintage Story needs. Use a join password with at least one letter: the image writes an all-digit value or `true`/`false` into `serverconfig.json` as a number or boolean.
+
 To read a password later, for example the Zomboid admin password:
 ```bash
 kubectl -n project-zomboid get secret project-zomboid-secrets -o jsonpath='{.data.ADMIN_PASSWORD}' | base64 -d; echo
@@ -102,7 +104,7 @@ An existing world's `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the d
 
 - **Settings in Git:** `REGENERATE_CONFIG: "true"` rebuilds `serverconfig.json` from the `env` values on every start, so everything there is managed in Git. The join password comes from `vintage-story-secrets`.
 - **World creation settings** (`worldName`, `playStyle`, map size, `seed`) only matter when the world is first created. Don't change them afterwards.
-- **Admin:** put `/op YourPlayerName` into `startupCommands`. Or run it once by hand:
+- **Admin:** put `/op YourPlayerName` into `startupCommands` in the `env` values. For several admins, separate the commands with `\n` inside double quotes: `"/op Alice\n/op Bob"`. Or run it once by hand:
   ```bash
   kubectl -n vintage-story exec -it deploy/vintage-story -- bash -c "supervisorctl fg vintagestory"
   ```

@@ -20,7 +20,7 @@ env:
   playStyle: "surviveandbuild"
   playStyleLangCode: "preset-surviveandbuild"
   gameMode: "survival"
-  # Admin rights: put your in-game player name here, e.g. "/op MyPlayerName"
+  # Admin rights: put your in-game player name here, e.g. "/op MyPlayerName". Several: "/op Alice\n/op Bob"
   startupCommands: ""
   BACKUP_CRON_SCHEDULE: "0 4 * * *"
   BACKUP_RETENTION_DAYS: "7"
