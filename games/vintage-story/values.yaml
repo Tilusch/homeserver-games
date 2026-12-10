@@ -327,6 +327,10 @@ mods:
     version: "1.0.29"
     url: https://moddbcdn.vintagestory.at/FotSA-Rhinocerotidae_c8df6f30193ae4b89ffe873554197ba8.zip?dl=FotSA-Rhinocerotidae-v1.0.29.zip
     sha256: 757c739da130985fd9c1a9d4cf3205f392c0e7ca9c3af50423fda2ee94230dcc
+  - id: rivers
+    version: "5.0.3"
+    url: https://moddbcdn.vintagestory.at/rivers_5.0.3_44efe199ddabe726b47a9fddde48c278.zip?dl=rivers_5.0.3.zip
+    sha256: 2138a6a07283d1e7ba4647d52f980acd479b227619b67068b5527c9c872f373f
   - id: shipwright
     version: "1.5.1"
     url: https://moddbcdn.vintagestory.at/shipwright_1.5.1_bcdbee9834481e92d58ac1d17107c4e2.zip?dl=shipwright_1.5.1.zip
