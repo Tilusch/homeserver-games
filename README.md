@@ -25,7 +25,7 @@ Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because t
 
 - **Ports:** each game gets a `LoadBalancer` Service. k3s binds its ports directly on the server's public IP, the same way Traefik gets 80 and 443. Game traffic doesn't go through Traefik.
 - **Storage:** each game has two volumes (k3s `local-path`). `server` holds the game files, which can always be downloaded again. `data` holds config, saves, mods and backups. Argo CD never deletes these volumes, even if you remove a game.
-- **Passwords:** they live in a Secret per game, created by hand, never in Git. A pod doesn't start until its Secret exists, so a server can never come up with a default admin password.
+- **Passwords:** a game that needs passwords reads them from its own Secret (`existingSecret` in its values), created by hand, never in Git. Its pod doesn't start until that Secret exists, so a server can never come up with a default admin password. Project Zomboid has such a Secret. Vintage Story is public and has none.
 - **Updates:** both servers download their game version on start. Zomboid always installs the latest stable build, so a restart is an update. Vintage Story installs `GAME_VERSION` from `values.yaml`.
 
 ## Setup
@@ -47,16 +47,7 @@ kubectl -n project-zomboid create secret generic project-zomboid-secrets \
   --from-literal=RCON_PASSWORD="$(openssl rand -hex 16)"
 ```
 
-Vintage Story:
-```bash
-kubectl create namespace vintage-story
-```
-```bash
-kubectl -n vintage-story create secret generic vintage-story-secrets \
-  --from-literal=password='<join password for your friends>'
-```
-
-This is the only Secret Vintage Story needs. Use a join password with at least one letter: the image writes an all-digit value or `true`/`false` into `serverconfig.json` as a number or boolean.
+Vintage Story needs no Secret: the server is public and has no join password.
 
 To read a password later, for example the Zomboid admin password:
 ```bash
@@ -98,11 +89,11 @@ Some Build 42 mods request lowercase paths for mixed-case files. For example, a 
 
 On every container start, SteamCMD downloads the configured `MOD_IDS` into `/home/steam/zomboid/steamapps/workshop` on the server PVC. The startup script checks Steam's confirmation and installed manifest for each ID, repairs new or changed items, then starts the image's normal entrypoint. Each successful repair gets its own checkpoint in `.pz-casefix-v1/` under the Workshop directory. A missing item or failed repair stops startup and the container retries. The pod logs identify the affected ID.
 
-An existing world's `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. If you deliberately used `DoLuaChecksum=false`, keep that setting when migrating the INI. It disables client Lua consistency checks. For background on the filename issue, see the [Build 42 Linux report](https://theindiestone.com/forums/topic/89577-4213-regression-in-build-4213-linux-filename-case-sensitivity-issue-works-in-4178/).
+The `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. `DoLuaChecksum=false` disables client Lua consistency checks. For background on the filename issue, see the [Build 42 Linux report](https://theindiestone.com/forums/topic/89577-4213-regression-in-build-4213-linux-filename-case-sensitivity-issue-works-in-4178/).
 
 ## Vintage Story
 
-- **Settings in Git:** `REGENERATE_CONFIG: "true"` rebuilds `serverconfig.json` from the `env` values on every start, so everything there is managed in Git. The join password comes from `vintage-story-secrets`.
+- **Settings in Git:** `REGENERATE_CONFIG: "true"` rebuilds `serverconfig.json` from the `env` values on every start, so everything there is managed in Git. There is no join password: the server is public.
 - **World creation settings** (`worldName`, `playStyle`, map size, `seed`) only matter when the world is first created. Don't change them afterwards.
 - **Admin:** put `/op YourPlayerName` into `startupCommands` in the `env` values. For several admins, separate the commands with `\n` inside double quotes: `"/op Alice\n/op Bob"`. Or run it once by hand:
   ```bash
@@ -118,7 +109,7 @@ On pod creation, the `prepare-mods` init container stages the pack before the ga
 
 To add or update a mod, copy its download link from mods.vintagestory.at into `url` (write a space in the link as `%20`) and set `sha256` to the archive's checksum (`sha256sum file.zip`). Add the mods it lists as dependencies too. Worldgen mods such as Terra Prety, Watersheds, Rivers and BetterRuins should only change before a fresh world. The link name in `Mods/` is the URL's `dl=` parameter, or its last path segment, and must end in `.zip`. Helm refuses an entry without `id`, `version`, `url` or a valid `sha256`, so Argo CD shows the error before the pod restarts.
 
-A fresh 448-block-high world with the earlier 82-mod pack peaked at 7.6 GiB resident memory in a local startup test; the current pack hasn't been measured. The server requests 8 GiB and has a 10 GiB limit to leave room during generation. Account for the 8 GiB request when scheduling both game servers on the same node.
+The server requests 8 GiB and has a 10 GiB limit to leave room during world generation. Account for the 8 GiB request when scheduling both game servers on the same node.
 
 The first start needs outbound HTTPS to `moddbcdn.vintagestory.at`. Verified archives live on the data PVC in `.vintage-story-mod-cache/`, with relative links in `Mods/`. Later starts verify the cached files. An interrupted download can be retried, and a checksum mismatch stops startup. An existing manual ZIP with matching bytes is reused, including one with a different filename. If a different manual version conflicts, the init log identifies the file to move outside `Mods/`. Removing or updating a mod in the list prunes its old managed link. Manually installed mods stay on the PVC.
 

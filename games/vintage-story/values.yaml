@@ -11,7 +11,7 @@ env:
   REGENERATE_CONFIG: "true"
   serverName: "Jonasservers Vintage Story"
   serverDescription: ""
-  advertiseServer: "true"        # listed in the public server list (still needs the password)
+  advertiseServer: "true"        # listed in the public server list; the server has no join password
   maxPlayers: "16"
   welcomeMessage: "Welcome {0}, may you survive well and prosper. Fuck you"
   # World creation settings, taken from the old JonasServerModded world. Settings not listed here
