@@ -244,7 +244,7 @@ pip install -r ../homeserver-argocd/rules/requirements.txt
 python3 ../homeserver-argocd/rules/check.py
 ```
 
-CI runs the same check on every pull request, at the commit of homeserver-argocd that `.github/workflows/helm-template.yaml` pins. On a pull request it also renders every game twice, from the pull request and from its base, and writes what differs into the summary of the run.
+CI runs the same check on every pull request, at the commit of homeserver-argocd that `.github/workflows/helm-template.yaml` pins. On a pull request it also renders every game twice, from the pull request and from its base, and writes what differs into the summary of the run. It also scans the Git history for secrets and validates the rendered manifests against the schemas of Kubernetes and of the CRDs. The README of homeserver-argocd describes all of it.
 
 The comments in the Python scripts under `charts/*/files/` stay. The check doesn't read Python, and the scripts are part of the ConfigMaps whose checksum restarts the servers.
 

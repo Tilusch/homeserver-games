@@ -27,7 +27,7 @@ jobs:
             echo "::endgroup::"
           done
       - name: Check the rules
-        uses: Tilusch/homeserver-argocd/rules@331224456afef2b27cbea5639d87e472d7c14647
+        uses: Tilusch/homeserver-argocd/rules@cbbda5f6f1e23b06b0a4a71e44125e2bfc9a7822
         with:
           render: |
             for dir in games/*/; do
