@@ -244,7 +244,7 @@ pip install -r ../homeserver-argocd/rules/requirements.txt
 python3 ../homeserver-argocd/rules/check.py
 ```
 
-CI runs the same check on every pull request, at the commit of homeserver-argocd that `.github/workflows/helm-template.yaml` pins. On a pull request it also renders every game twice, from the pull request and from its base, and writes what differs into the summary of the run. It also scans the Git history for secrets and validates the rendered manifests against the schemas of Kubernetes and of the CRDs. The README of homeserver-argocd describes all of it.
+CI runs the same check on every pull request, at the commit of homeserver-argocd that `.github/workflows/helm-template.yaml` pins. On a pull request it also renders every game twice, from the pull request and from its base, and writes what differs into the summary of the run. The description of the pull request has to say in one line what that difference should be (`Rendered diff: none`, `Rendered diff: versions`, or the objects that differ, such as `Rendered diff: Deployment web`), and the run fails when it is another one. Renovate writes `Rendered diff: versions` into its own pull requests. It also scans the Git history for secrets and validates the rendered manifests against the schemas of Kubernetes and of the CRDs. The README of homeserver-argocd describes all of it.
 
 The comments in the Python scripts under `charts/*/files/` stay. The check doesn't read Python, and the scripts are part of the ConfigMaps whose checksum restarts the servers.
 

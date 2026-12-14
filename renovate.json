@@ -4,6 +4,7 @@
   "timezone": "Europe/Zurich",
   "schedule": ["before 7am on monday"],
   "labels": ["dependencies"],
+  "prBodyNotes": ["Rendered diff: versions"],
   "packageRules": [
     {
       "description": "Game server images: never automerge, an update restarts the server",
