@@ -26,3 +26,12 @@ jobs:
             helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml" > /dev/null
             echo "::endgroup::"
           done
+      - name: Check the rules
+        uses: Tilusch/homeserver-argocd/rules@d88a0c71080de0fdc126e5456223bcb124f13c2d
+        with:
+          render: |
+            for dir in games/*/; do
+              game=$(basename "$dir")
+              helm dependency build "charts/$game" > /dev/null
+              helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml"
+            done
