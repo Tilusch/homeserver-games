@@ -86,7 +86,7 @@ kubectl -n project-zomboid logs -f deploy/project-zomboid
 
 ### Values of Project Zomboid
 
-Each value in `games/project-zomboid/values.yaml` has a row here that says why it is set. One row can stand for everything below it, as `env` does for the plain game settings.
+Each value in `games/project-zomboid/values.yaml` has a row here that says why it is set. One row can stand for everything below it, as `env` does for the plain game settings. A memory limit is the exception in these repos, so it always has a row of its own.
 
 | `games/project-zomboid/values.yaml` | Why it is set |
 |---|---|
@@ -106,7 +106,8 @@ Each value in `games/project-zomboid/values.yaml` has a row here that says why i
 | `ports` | The two UDP ports players connect to. They also have to be open in the firewall. |
 | `volumes` | `server` holds the game files and workshop mods, which can be downloaded again. `data` holds config, saves and backups. |
 | `podSecurityContext` | ? The server runs as user and group 10000, and the volumes belong to that group. |
-| `resources` | The request covers the 16 GiB heap. The limit adds room for the JVM and native overhead. |
+| `resources.requests` | Reserves what the server needs at least: 2 CPUs and the 16 GiB heap. |
+| `resources.limits.memory` | The JVM heap is capped at 16g by `MAX_MEMORY`. The limit sits 2 GiB above it, as a guardrail for the memory the JVM uses outside the heap. |
 | `terminationGracePeriodSeconds` | Time to save the world after SIGTERM. |
 
 A row that starts with `?` says what the value does, because nothing records why it is set. The check lets such a row pass and lists it as a warning until somebody fills in the reason.
@@ -147,7 +148,8 @@ The `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. `DoLuaC
 | `ports` | Port 42421 on TCP and UDP. Both have to be open in the firewall. |
 | `volumes` | `server` holds the game binaries, which can be downloaded again. `data` holds config, saves, mods and backups. |
 | `podSecurityContext` | ? The server runs as user and group 10000, and the volumes belong to that group. |
-| `resources` | 8 GiB requested and a 10 GiB limit, to leave room during world generation. |
+| `resources.requests` | Reserves what the server needs at least: 1 CPU and 8 GiB. |
+| `resources.limits.memory` | Vintage Story runs on .NET, which sizes its heap from the container's memory limit, by default 75% of it. Nothing else in these values caps the heap. 10 GiB leaves room during world generation. |
 | `terminationGracePeriodSeconds` | Time to save the world after SIGTERM. |
 | `mods` | The exact mod releases that the `prepare-mods` init container installs into `Mods/` before the server starts, see [Mods and terrain configuration](#mods-and-terrain-configuration). |
 
