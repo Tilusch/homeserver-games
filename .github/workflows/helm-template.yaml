@@ -8,11 +8,12 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   template:
     runs-on: ubuntu-latest
+    outputs:
+      report: ${{ steps.checks.outputs.report }}
     steps:
       - uses: actions/checkout@v5
       - uses: azure/setup-helm@v4
@@ -24,12 +25,13 @@ jobs:
             game=$(basename "$dir")
             echo "::group::$game"
             helm dependency build "charts/$game"
-            helm lint "charts/$game" -f "$dir/values.yaml"
+            helm lint --with-subcharts "charts/$game" -f "$dir/values.yaml"
             helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml" > /dev/null
             echo "::endgroup::"
           done
       - name: Check the rules
-        uses: Tilusch/homeserver-argocd/rules@a842eada3e44351c2e55fcdb03a7668ca24b2e90
+        id: checks
+        uses: Tilusch/homeserver-argocd/rules@ac4f52a3b16c733604ba3a8fb4acfbe1ade3f09e # main
         with:
           render: |
             for dir in games/*/; do
@@ -37,3 +39,11 @@ jobs:
               helm dependency build "charts/$game" > /dev/null
               helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml"
             done
+  report:
+    needs: template
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.template.outputs.report != '' }}
+    permissions:
+      pull-requests: write
+    uses: Tilusch/homeserver-argocd/.github/workflows/report.yaml@ac4f52a3b16c733604ba3a8fb4acfbe1ade3f09e # main
+    with:
+      report: ${{ needs.template.outputs.report }}
