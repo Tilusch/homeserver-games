@@ -1,20 +1,3 @@
-{{- /*
-The game server Deployment, with one container named "server".
-
-Call it from a game chart with a dict: "root" is the chart's context, "pod" is optional
-and adds the game's own pieces: annotations, initContainers, command, args,
-volumeMounts (server container) and volumes. Extra mounts and volumes come before the PVCs.
-
-Values, from games/<game>/values.yaml:
-  image          repository, tag, pullPolicy (default IfNotPresent)
-  env            plain variables. Quote every value ("16", "true"): Helm turns unquoted
-                 numbers into floats. A list is joined with ";" ([a, b] -> "a;b").
-  existingSecret Secret whose keys become variables (passwords). Made by hand, never in Git.
-  ports          name (lowercase, max 15 characters), port, protocol (default TCP)
-  volumes        one PVC each, see _pvc.tpl: name, mountPath, size
-  podSecurityContext, resources
-  terminationGracePeriodSeconds   time to save the world after SIGTERM (default 120)
-*/ -}}
 {{- define "game-server.deployment" -}}
 {{- $root := .root }}
 {{- $pod := .pod | default dict }}
@@ -31,7 +14,7 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate   # never two servers on the same world volume
+    type: Recreate
   selector:
     matchLabels:
       {{- include "game-server.selectorLabels" . | nindent 6 }}

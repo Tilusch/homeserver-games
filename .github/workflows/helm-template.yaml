@@ -2,6 +2,7 @@ name: helm-template
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
 
@@ -11,18 +12,35 @@ permissions:
 jobs:
   template:
     runs-on: ubuntu-latest
+    outputs:
+      report: ${{ steps.checks.outputs.report }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: azure/setup-helm@v4
-      - name: Test Project Zomboid Workshop startup
-        run: python3 -B -m unittest discover -s tests -v
-      - name: Render every game
-        run: |
-          for dir in games/*/; do
-            game=$(basename "$dir")
-            echo "::group::$game"
-            helm dependency build "charts/$game"
-            helm lint "charts/$game" -f "$dir/values.yaml"
-            helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml" > /dev/null
-            echo "::endgroup::"
-          done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the rules
+        id: checks
+        uses: Tilusch/homeserver-argocd/rules@e92e9aef8cf3d72bc0b3a0f68be78afe50c2633b # main
+        with:
+          prepare: |
+            python3 -B -m unittest discover -s tests -v
+            for dir in games/*/; do
+              game=$(basename "$dir")
+              helm dependency build "charts/$game"
+              helm lint --with-subcharts "charts/$game" -f "$dir/values.yaml"
+            done
+          render: |
+            for dir in games/*/; do
+              game=$(basename "$dir")
+              helm dependency build "charts/$game" > /dev/null
+              helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml"
+            done
+  report:
+    needs: template
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.template.outputs.report != '' }}
+    permissions:
+      pull-requests: write
+    uses: Tilusch/homeserver-argocd/.github/workflows/report.yaml@e92e9aef8cf3d72bc0b3a0f68be78afe50c2633b # main
+    with:
+      report: ${{ needs.template.outputs.report }}

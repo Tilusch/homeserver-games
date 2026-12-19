@@ -1,36 +1,24 @@
-# Project Zomboid (Build 42 stable), image: https://github.com/jsknnr/project-zomboid-server
-# The server installs and updates itself through SteamCMD on every start, so a restart = an update.
 image:
   repository: sknnr/zomboid-dedicated-server
   tag: v1.1.1
 
-# Passwords live in this Secret (keys ADMIN_PASSWORD, SERVER_PASSWORD, RCON_PASSWORD), never in Git. See README.
 existingSecret: project-zomboid-secrets
 
-# Applied on every start (the image writes them into the server .ini).
-# Everything else (sandbox settings, mod options) is edited in the data volume, see README.
 env:
-  # Shown in the server browser AND used as the config/save name (Server/Jonas.ini, Saves/Multiplayer/Jonas).
-  # Never change it after the first start, or the server starts a brand-new world with default settings.
   SERVER_NAME: "Jonas"
-  PUBLIC: "true"                 # listed in the in-game server browser (still needs the password)
+  PUBLIC: "true"
   MAX_PLAYERS: "16"
-  MAX_MEMORY: "16g"              # JVM heap; the pod gets 2 GiB extra on top (see resources)
+  MAX_MEMORY: "16g"
   MAP_NAMES: "Muldraugh, KY"
   PVP: "true"
-  PAUSE_EMPTY: "true"            # world time stops while nobody is online
+  PAUSE_EMPTY: "true"
   ADMIN_USERNAME: "admin"
-  AUTOSAVE_INTERVAL: "15"        # minutes
-  BACKUPS_PERIOD: "120"          # minutes
+  AUTOSAVE_INTERVAL: "15"
+  BACKUPS_PERIOD: "120"
   BACKUPS_COUNT: "5"
   STEAM_VAC: "true"
-  ANTI_CHEAT_TYPE21: "false"     # type 21 often kicks players on modded servers
-  RCON_PORT: "27015"             # in-pod only (not exposed); lets the server save and quit cleanly on shutdown
-  # --- Mods ---------------------------------------------------------------------------
-  # Lists are joined with ";" by the chart. Quote every entry.
-  # MOD_IDS:   Steam Workshop IDs (the number in the workshop URL). One workshop item can contain several mods.
-  # MOD_NAMES: Mod IDs to activate. Build 42 format: a leading backslash, e.g. '\damnlib'.
-  # After changing the lists, the pod restarts and downloads the new workshop items on start.
+  ANTI_CHEAT_TYPE21: "false"
+  RCON_PORT: "27015"
   MOD_IDS:
     - '3171167894'
     - '2896041179'
@@ -308,10 +296,10 @@ ports:
     protocol: UDP
 
 volumes:
-  - name: server                 # game files + workshop mods (re-downloadable)
+  - name: server
     mountPath: /home/steam/zomboid
     size: 20Gi
-  - name: data                   # config, saves, backups
+  - name: data
     mountPath: /home/steam/zomboid_data
     size: 30Gi
 
@@ -325,6 +313,6 @@ resources:
     cpu: "2"
     memory: 16Gi
   limits:
-    memory: 18Gi                 # heap (16g) + JVM/native overhead
+    memory: 18Gi
 
 terminationGracePeriodSeconds: 180

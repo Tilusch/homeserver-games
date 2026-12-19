@@ -1,24 +1,19 @@
-# Vintage Story, image: https://github.com/jsknnr/vintage-story-server
 image:
   repository: sknnr/vintage-story-server
-  tag: v1.4.1                    # image 1.4.x = Vintage Story >= 1.22
-
+  tag: v1.4.1
 
 env:
-  GAME_VERSION: "1.22.7"         # bump to update the server; it downloads the new version on start
+  GAME_VERSION: "1.22.7"
   GAME_BRANCH: "stable"
-  # Rebuild serverconfig.json from these variables on every start, so Git stays the source of truth.
   REGENERATE_CONFIG: "true"
   serverName: "Jonasservers Vintage Story"
   serverDescription: ""
-  advertiseServer: "true"        # listed in the public server list; the server has no join password
+  advertiseServer: "true"
   maxPlayers: "16"
   welcomeMessage: "Welcome {0}, may you survive well and prosper. Fuck you"
-  # World creation settings, taken from the old JonasServerModded world. Settings not listed here
-  # matched the image's defaults. Only used when the world is first created. Don't change them afterwards.
   worldName: "JonasServerModded"
   seed: "1558330730"
-  mapSizeY: "448"                # world height
+  mapSizeY: "448"
   playStyle: "surviveandbuild"
   playStyleLangCode: "surviveandbuild-bands"
   gameMode: "survival"
@@ -26,7 +21,6 @@ env:
   landformScale: "3"
   polarEquatorDistance: "50000"
   classExclusiveRecipes: "false"
-  # Admin rights. Several: "/op Alice\n/op Bob"
   startupCommands: "/op TheMomentum"
   BACKUP_CRON_SCHEDULE: "0 4 * * *"
   BACKUP_RETENTION_DAYS: "7"
@@ -41,10 +35,10 @@ ports:
     protocol: UDP
 
 volumes:
-  - name: server                 # game binaries (re-downloadable)
+  - name: server
     mountPath: /home/vintagestory/server
     size: 5Gi
-  - name: data                   # config, saves, mods, backups
+  - name: data
     mountPath: /home/vintagestory/data
     size: 30Gi
 
@@ -62,10 +56,6 @@ resources:
 
 terminationGracePeriodSeconds: 120
 
-# Mods: the prepare-mods init container installs exactly these releases into Mods/ before the server starts.
-# Each entry pins one release from mods.vintagestory.at. A download that doesn't match its sha256 stops the start.
-# The link name in Mods/ comes from the url's dl= parameter (or its last path segment) and must end in .zip.
-# Vintage Story itself provides game, creative and survival. Mod settings live in charts/vintage-story/files/ModConfig/.
 mods:
   - id: aculinaryartillery
     version: "2.0.0-dev.32"

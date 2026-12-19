@@ -1,8 +1,3 @@
-{{- /*
-One Service for all of the game's ports. A LoadBalancer binds them on the node's public IP
-(k3s ServiceLB). externalTrafficPolicy Local keeps the players' real IPs visible to the
-server (bans, logs). Optional values: service.type, service.externalTrafficPolicy, service.annotations.
-*/ -}}
 {{- define "game-server.service" -}}
 {{- $service := .Values.service | default dict }}
 {{- $type := $service.type | default "LoadBalancer" -}}
