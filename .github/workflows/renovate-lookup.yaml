@@ -1,0 +1,19 @@
+name: Renovate lookup
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'renovate.json'
+      - 'charts/**/Chart.*'
+      - 'charts/**/values.yaml'
+      - 'games/**/values.yaml'
+  schedule:
+    - cron: '27 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    uses: Tilusch/homeserver-argocd/.github/workflows/renovate-lookup.yaml@2d13f8b12d4348a8de5bddd91103aa2604d1b900 # main
