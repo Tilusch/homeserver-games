@@ -10,5 +10,5 @@ helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version }}
 {{- end }}
 
 {{- define "game-server.image" -}}
-{{ required "image.repository is required" .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}
+{{ .Values.image.repository }}:{{ .Values.image.tag }}
 {{- end }}

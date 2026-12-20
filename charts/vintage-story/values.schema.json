@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["image", "ports", "volumes"],
+  "properties": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "tag": {"type": "string", "minLength": 1},
+        "pullPolicy": {"enum": ["Always", "IfNotPresent", "Never"]}
+      }
+    },
+    "env": {"type": "object"},
+    "existingSecret": {"type": "string", "minLength": 1},
+    "ports": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "port"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+          "protocol": {"enum": ["TCP", "UDP", "SCTP"]}
+        }
+      }
+    },
+    "volumes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "size", "mountPath"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "size": {"type": "string", "minLength": 1},
+          "mountPath": {"type": "string", "pattern": "^/"}
+        }
+      }
+    },
+    "storageClassName": {"type": "string"},
+    "terminationGracePeriodSeconds": {"type": "integer", "minimum": 1},
+    "resources": {"type": "object"},
+    "podSecurityContext": {"type": "object"},
+    "service": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["LoadBalancer", "NodePort", "ClusterIP"]},
+        "externalTrafficPolicy": {"enum": ["Cluster", "Local"]},
+        "annotations": {"type": "object"}
+      }
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "url", "sha256"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "version": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "pattern": "^https://moddbcdn\\.vintagestory\\.at/[^\\s?#]+\\.zip(\\?[^\\s#]+)?$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "game-server": {"type": "object"},
+    "global": {"type": "object"},
+    "tags": {"type": "object"}
+  }
+}
