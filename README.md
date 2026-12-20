@@ -10,7 +10,7 @@ charts/
 games/
   project-zomboid/values.yaml   # image, settings, mods, ports, volumes, resources
   vintage-story/values.yaml
-renovate.json              # Renovate: image + GitHub Actions updates (images never automerge)
+renovate.json              # Renovate tracks images, GitHub Actions and the Vintage Story game version
 .github/workflows/helm-template.yaml   # CI: lints and renders every game and checks the rules on every PR
 ```
 
@@ -27,7 +27,7 @@ Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because t
 - **Storage:** each game has two volumes (k3s `local-path`). `server` holds the game files, which can always be downloaded again. `data` holds config, saves, mods and backups. Each entry in `volumes` becomes one PVC named `<release>-<name>`. Argo CD never prunes or deletes these volumes, so the world data survives even if you remove a game or its Application.
 - **One server per world:** the Deployment uses the `Recreate` strategy, so there are never two servers on the same world volume.
 - **Passwords:** a game that needs passwords reads them from its own Secret (`existingSecret` in its values), created by hand, never in Git. Its pod doesn't start until that Secret exists, so a server can never come up with a default admin password. Project Zomboid has such a Secret. Vintage Story is public and has none.
-- **Updates:** both servers download their game version on start. Zomboid always installs the latest stable build, so a restart is an update. Vintage Story installs `GAME_VERSION` from `values.yaml`.
+- Renovate tracks both pinned container images through Helm values. Zomboid installs the latest stable game build through SteamCMD on startup, so it has no separate game version to bump. Vintage Story installs the pinned `GAME_VERSION`.
 
 ## Setup
 
@@ -110,7 +110,7 @@ Each value in `games/project-zomboid/values.yaml` has a row here that says why i
 | `resources.limits.memory` | The JVM heap is capped at 16g by `MAX_MEMORY`. The limit sits 2 GiB above it, as a guardrail for the memory the JVM uses outside the heap. |
 | `terminationGracePeriodSeconds` | Time to save the world after SIGTERM. |
 
-A row that starts with `?` says what the value does, because nothing records why it is set. The check lets such a row pass and lists it as a warning until somebody fills in the reason.
+A `?` marks an unknown reason. Missing explanations are reminders. A memory limit always needs a reason on its own row.
 
 ### Linux Workshop filenames
 
@@ -129,7 +129,7 @@ The `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. `DoLuaC
   kubectl -n vintage-story exec -it deploy/vintage-story -- bash -c "supervisorctl fg vintagestory"
   ```
   Then type `/op YourPlayerName` and detach with Ctrl+C. Output goes to `kubectl logs`.
-- **Updating:** bump `GAME_VERSION` and check the `mods` list for compatible releases.
+- Renovate checks the [official stable feed](https://api.vintagestory.at/stable.json) for Linux server releases when `GAME_BRANCH` is `stable`. It proposes `GAME_VERSION` separately from the container image. Check mod compatibility and the world backup before merging. Neither game nor image updates automerge.
 - **Backups:** daily at 04:00 UTC into `/home/vintagestory/data/Backups`, kept 7 days.
 
 ### Values of Vintage Story
@@ -138,7 +138,7 @@ The `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. `DoLuaC
 |---|---|
 | `image` | The Vintage Story server from [jsknnr/vintage-story-server](https://github.com/jsknnr/vintage-story-server). Image 1.4.x is for Vintage Story 1.22 and later. |
 | `env` | The server settings kept in Git. The keys from `worldName` to `classExclusiveRecipes` are world creation settings, taken from the old JonasServerModded world. Settings that aren't listed matched the image's defaults. They only count when the world is first created, so don't change them afterwards. |
-| `env.GAME_VERSION` | Bump it to update the server. It downloads the new version on start. |
+| `env.GAME_VERSION` | Pin the game build so a restart keeps the same version until a reviewed update is merged. |
 | `env.REGENERATE_CONFIG` | Rebuilds `serverconfig.json` from these variables on every start, so Git stays the source of truth. |
 | `env.advertiseServer` | Listed in the public server list. The server has no join password. |
 | `env.mapSizeY` | The world height. |
@@ -234,13 +234,13 @@ Each Service's `EXTERNAL-IP` should be the server IP, `167.114.208.190`.
 
 ## Rules
 
-Read [AGENTS.md](AGENTS.md) before editing. On human pull requests the `Rendered diff:` line is optional. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
+Read [AGENTS.md](AGENTS.md) before editing. Agent PRs must state the expected rendered diff. Human PRs may omit the `Rendered diff:` line. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
 
 CI shows old and new values in the PR comment and job summary. Secret contents are hidden. A failed comparison or an incorrect expectation fails the check. Bots and `renovate/` branches default to `versions` and may only declare `none` or `versions`. See the [shared rules](https://github.com/Tilusch/homeserver-argocd#rules) for the allowed changes, schema checks and secret scan.
 
 Follow the [local verification steps](https://github.com/Tilusch/homeserver-argocd#local-verification) to review the pinned checker and set `checker` to its checkout. From this repository's root run `mise -C "$checker/rules" run --locked verify`. To check an expectation locally, prefix the command with `EXPECTED_DIFF=none`, `EXPECTED_DIFF=versions` or the expected object list.
 
-Renovate tracks both pins in `.github/workflows/helm-template.yaml`. Review the proposed commit after it lands on Argo CD's main branch. Keep both pins and `AGENTS.md` on that same commit. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
+Renovate tracks both pins in `.github/workflows/helm-template.yaml`. Review the proposed commit after it lands on Argo CD's main branch. Use the same commit for both pins. Keep repository-specific instructions in `AGENTS.md`. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
 
 The comments in the Python scripts under `charts/*/files/` stay. The check doesn't read Python, and the scripts are part of the ConfigMaps whose checksum restarts the servers.
 
