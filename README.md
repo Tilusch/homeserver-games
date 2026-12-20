@@ -232,6 +232,10 @@ Each Service's `EXTERNAL-IP` should be the server IP, `167.114.208.190`.
   kubectl -n vintage-story logs deploy/vintage-story
   ```
 
+## Renovate lookup
+
+The [shared lookup](https://github.com/Tilusch/homeserver-argocd#renovate-lookup) checks this repository's dependencies on relevant PRs and daily at 01:27 UTC. It uses read-only access and opens no PRs. To retry, use **Actions → Renovate lookup → Run workflow**. Review the workflow pin in `.github/workflows/renovate-lookup.yaml` when approving shared CI updates.
+
 ## Rules
 
 Read [AGENTS.md](AGENTS.md) before editing. Agent PRs must state the expected rendered diff. Human PRs may omit the `Rendered diff:` line. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
