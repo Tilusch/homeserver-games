@@ -29,7 +29,6 @@ env:
 ports:
   - name: game-tcp
     port: 42421
-    protocol: TCP
   - name: game-udp
     port: 42421
     protocol: UDP
@@ -53,8 +52,6 @@ resources:
     memory: 8Gi
   limits:
     memory: 10Gi
-
-terminationGracePeriodSeconds: 120
 
 mods:
   - id: aculinaryartillery
