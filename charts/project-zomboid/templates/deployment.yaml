@@ -1,4 +1,3 @@
-{{- /* start.py repairs Workshop filename case, then hands over to the image's entrypoint. See README. */ -}}
 {{- define "project-zomboid.pod" -}}
 annotations:
   checksum/zomboid-workshop: {{ .Files.Get "files/start.py" | sha256sum | quote }}

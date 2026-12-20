@@ -11,7 +11,7 @@ games/
   project-zomboid/values.yaml   # image, settings, mods, ports, volumes, resources
   vintage-story/values.yaml
 renovate.json              # Renovate: image + GitHub Actions updates (images never automerge)
-.github/workflows/helm-template.yaml   # CI: renders every game on every PR
+.github/workflows/helm-template.yaml   # CI: lints and renders every game and checks the rules on every PR
 ```
 
 | Game | Namespace | Connect to | Ports (open in the firewall) | RAM |
@@ -23,8 +23,9 @@ Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because t
 
 ## How it works
 
-- **Ports:** each game gets a `LoadBalancer` Service. k3s binds its ports directly on the server's public IP, the same way Traefik gets 80 and 443. Game traffic doesn't go through Traefik.
-- **Storage:** each game has two volumes (k3s `local-path`). `server` holds the game files, which can always be downloaded again. `data` holds config, saves, mods and backups. Argo CD never deletes these volumes, even if you remove a game.
+- **Ports:** each game gets one `LoadBalancer` Service for all of its ports. k3s (ServiceLB) binds them directly on the server's public IP, the same way Traefik gets 80 and 443. Game traffic doesn't go through Traefik. `externalTrafficPolicy: Local` keeps the players' real IPs visible to the server, for bans and logs.
+- **Storage:** each game has two volumes (k3s `local-path`). `server` holds the game files, which can always be downloaded again. `data` holds config, saves, mods and backups. Each entry in `volumes` becomes one PVC named `<release>-<name>`. Argo CD never prunes or deletes these volumes, so the world data survives even if you remove a game or its Application.
+- **One server per world:** the Deployment uses the `Recreate` strategy, so there are never two servers on the same world volume.
 - **Passwords:** a game that needs passwords reads them from its own Secret (`existingSecret` in its values), created by hand, never in Git. Its pod doesn't start until that Secret exists, so a server can never come up with a default admin password. Project Zomboid has such a Secret. Vintage Story is public and has none.
 - **Updates:** both servers download their game version on start. Zomboid always installs the latest stable build, so a restart is an update. Vintage Story installs `GAME_VERSION` from `values.yaml`.
 
@@ -83,6 +84,34 @@ kubectl -n project-zomboid logs -f deploy/project-zomboid
 - **Admin:** log in in-game with username `admin` and the `ADMIN_PASSWORD` from the Secret.
 - **Shutdown:** the server saves and quits through RCON inside the pod. RCON isn't exposed to the internet.
 
+### Values of Project Zomboid
+
+Each value in `games/project-zomboid/values.yaml` has a row here that says why it is set. One row can stand for everything below it, as `env` does for the plain game settings. A memory limit is the exception in these repos, so it always has a row of its own.
+
+| `games/project-zomboid/values.yaml` | Why it is set |
+|---|---|
+| `image` | The Project Zomboid server (Build 42 stable) from [jsknnr/project-zomboid-server](https://github.com/jsknnr/project-zomboid-server). It installs and updates itself through SteamCMD on every start, so a restart is an update. |
+| `existingSecret` | Passwords live in this Secret (keys `ADMIN_PASSWORD`, `SERVER_PASSWORD`, `RCON_PASSWORD`), never in Git, see [Secrets](#2-secrets). |
+| `env` | The game settings kept in Git. The image writes them into the server `.ini` on every start. Everything else (sandbox settings, mod options) is edited in the data volume. |
+| `env.SERVER_NAME` | Shown in the server browser and used as the name of the config and save files (`Server/Jonas.ini`, `Saves/Multiplayer/Jonas`). Never change it after the first start, or the server starts a brand-new world with default settings. |
+| `env.PUBLIC` | Listed in the in-game server browser. Joining still needs the password. |
+| `env.MAX_MEMORY` | The JVM heap. The pod gets 2 GiB extra on top, see `resources`. |
+| `env.PAUSE_EMPTY` | World time stops while nobody is online. |
+| `env.AUTOSAVE_INTERVAL` | In minutes. |
+| `env.BACKUPS_PERIOD` | In minutes. |
+| `env.ANTI_CHEAT_TYPE21` | Type 21 often kicks players on modded servers. |
+| `env.RCON_PORT` | In-pod only, not exposed. It lets the server save and quit cleanly on shutdown. |
+| `env.MOD_IDS` | Steam Workshop IDs, the number in the workshop URL. One workshop item can contain several mods. After a change the pod restarts and downloads the new items on start. |
+| `env.MOD_NAMES` | The Mod IDs to activate, in Build 42 format with a leading backslash, for example `'\damnlib'`. |
+| `ports` | The two UDP ports players connect to. They also have to be open in the firewall. |
+| `volumes` | `server` holds the game files and workshop mods, which can be downloaded again. `data` holds config, saves and backups. |
+| `podSecurityContext` | ? The server runs as user and group 10000, and the volumes belong to that group. |
+| `resources.requests` | Reserves what the server needs at least: 2 CPUs and the 16 GiB heap. |
+| `resources.limits.memory` | The JVM heap is capped at 16g by `MAX_MEMORY`. The limit sits 2 GiB above it, as a guardrail for the memory the JVM uses outside the heap. |
+| `terminationGracePeriodSeconds` | Time to save the world after SIGTERM. |
+
+A row that starts with `?` says what the value does, because nothing records why it is set. The check lets such a row pass and lists it as a warning until somebody fills in the reason.
+
 ### Linux Workshop filenames
 
 Some Build 42 mods request lowercase paths for mixed-case files. For example, a mod can request `handgunauto.xml` but ship `HandgunAuto.xml`. Before every start, the Project Zomboid chart creates relative lowercase symlinks alongside the original files and directories.
@@ -102,6 +131,27 @@ The `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. `DoLuaC
   Then type `/op YourPlayerName` and detach with Ctrl+C. Output goes to `kubectl logs`.
 - **Updating:** bump `GAME_VERSION` and check the `mods` list for compatible releases.
 - **Backups:** daily at 04:00 UTC into `/home/vintagestory/data/Backups`, kept 7 days.
+
+### Values of Vintage Story
+
+| `games/vintage-story/values.yaml` | Why it is set |
+|---|---|
+| `image` | The Vintage Story server from [jsknnr/vintage-story-server](https://github.com/jsknnr/vintage-story-server). Image 1.4.x is for Vintage Story 1.22 and later. |
+| `env` | The server settings kept in Git. The keys from `worldName` to `classExclusiveRecipes` are world creation settings, taken from the old JonasServerModded world. Settings that aren't listed matched the image's defaults. They only count when the world is first created, so don't change them afterwards. |
+| `env.GAME_VERSION` | Bump it to update the server. It downloads the new version on start. |
+| `env.REGENERATE_CONFIG` | Rebuilds `serverconfig.json` from these variables on every start, so Git stays the source of truth. |
+| `env.advertiseServer` | Listed in the public server list. The server has no join password. |
+| `env.mapSizeY` | The world height. |
+| `env.startupCommands` | Admin rights. For several admins: `"/op Alice\n/op Bob"`. |
+| `env.BACKUP_CRON_SCHEDULE` | A backup every day at 04:00 UTC. |
+| `env.BACKUP_RETENTION_DAYS` | Backups are kept 7 days. |
+| `ports` | Port 42421 on TCP and UDP. Both have to be open in the firewall. |
+| `volumes` | `server` holds the game binaries, which can be downloaded again. `data` holds config, saves, mods and backups. |
+| `podSecurityContext` | ? The server runs as user and group 10000, and the volumes belong to that group. |
+| `resources.requests` | Reserves what the server needs at least: 1 CPU and 8 GiB. |
+| `resources.limits.memory` | Vintage Story runs on .NET, which sizes its heap from the container's memory limit, by default 75% of it. Nothing else in these values caps the heap. 10 GiB leaves room during world generation. |
+| `terminationGracePeriodSeconds` | Time to save the world after SIGTERM. |
+| `mods` | The exact mod releases that the `prepare-mods` init container installs into `Mods/` before the server starts, see [Mods and terrain configuration](#mods-and-terrain-configuration). |
 
 ### Mods and terrain configuration
 
@@ -128,13 +178,31 @@ kubectl -n vintage-story logs -f deploy/vintage-story -c server
    - `templates/service.yaml`: `{{ include "game-server.service" . }}`
    - `templates/pvc.yaml`: `{{ include "game-server.pvcs" . }}`
 
-   Scripts or configs go in `files/` with a ConfigMap template. Pass extra mounts, init containers or a command as `pod` to `game-server.deployment`, as the existing games do. `charts/game-server/templates/_deployment.tpl` lists the options.
+   Scripts or configs go in `files/` with a ConfigMap template. Pass extra mounts, init containers or a command as `pod` to `game-server.deployment`, as the existing games do. [What the game-server library reads](#what-the-game-server-library-reads) lists the options.
 2. Create `games/<name>/values.yaml`, using the existing games as templates: image, `env`, `ports`, `volumes`, `resources`, `existingSecret`.
 3. Create its Secret, in namespace `<name>`, if it needs one.
 4. Open its ports in the firewall.
 5. Push. The ApplicationSet picks up the new folder as app `<name>` in namespace `<name>`, rendered from `charts/<name>`.
 
 Use port numbers that aren't already used on the node. Each port can only be bound once on the public IP.
+
+### What the game-server library reads
+
+`game-server.deployment` renders the Deployment, with one container named `server`. Call it from a game chart with a dict. `root` is the chart's context. `pod` is optional and adds the game's own pieces: `annotations`, `initContainers`, `command`, `args`, `volumeMounts` (of the server container) and `volumes`. Extra mounts and volumes come before the PVCs.
+
+The library reads these values from `games/<game>/values.yaml`:
+
+| Value | Meaning |
+|---|---|
+| `image` | `repository`, `tag`, `pullPolicy` (default `IfNotPresent`) |
+| `env` | Plain variables. Quote every value (`"16"`, `"true"`): Helm turns unquoted numbers into floats. A list is joined with `;`, so `[a, b]` becomes `"a;b"`. |
+| `existingSecret` | A Secret whose keys become variables (passwords). Made by hand, never in Git. |
+| `ports` | `name` (lowercase, at most 15 characters), `port`, `protocol` (default `TCP`) |
+| `volumes` | One PVC each: `name`, `mountPath`, `size` |
+| `storageClassName` | Optional. `""` or unset means the cluster default (k3s local-path). |
+| `podSecurityContext`, `resources` | Optional, passed on as they are. |
+| `terminationGracePeriodSeconds` | Time to save the world after SIGTERM (default 120) |
+| `service` | Optional: `type`, `externalTrafficPolicy`, `annotations` |
 
 ## Check
 
@@ -164,6 +232,18 @@ Each Service's `EXTERNAL-IP` should be the server IP, `167.114.208.190`.
   ```bash
   kubectl -n vintage-story logs deploy/vintage-story
   ```
+
+## Rules
+
+Read [AGENTS.md](AGENTS.md) before editing. Include one `Rendered diff:` line in the pull request description. Use `none`, `versions` or the exact objects and changed JSON pointers, for example `Rendered diff: Deployment project-zomboid /spec/replicas`. List each object once. Use a bare name only for creation or removal. Bots and `renovate/` branches default to `versions` and can only declare `none` or `versions`.
+
+CI reports changed field paths. A missing comparison or a mismatch fails the check. See the [shared rules](https://github.com/Tilusch/homeserver-argocd#rules) for version checks, schema validation and secret scanning.
+
+Follow the [local verification steps](https://github.com/Tilusch/homeserver-argocd#local-verification) to review the pinned checker and set `checker` to its checkout. From this repository's root run `mise -C "$checker/rules" run --locked verify`. Set `EXPECTED_DIFF` to the intended change if it differs from `none`.
+
+Renovate tracks both pins in `.github/workflows/helm-template.yaml`. Review the proposed commit after it lands on Argo CD's main branch. Keep both pins and `AGENTS.md` on that same commit. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
+
+The comments in the Python scripts under `charts/*/files/` stay. The check doesn't read Python, and the scripts are part of the ConfigMaps whose checksum restarts the servers.
 
 ## Local preview
 
