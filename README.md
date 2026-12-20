@@ -150,7 +150,6 @@ The `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. `DoLuaC
 | `podSecurityContext` | ? The server runs as user and group 10000, and the volumes belong to that group. |
 | `resources.requests` | Reserves what the server needs at least: 1 CPU and 8 GiB. |
 | `resources.limits.memory` | Vintage Story runs on .NET, which sizes its heap from the container's memory limit, by default 75% of it. Nothing else in these values caps the heap. 10 GiB leaves room during world generation. |
-| `terminationGracePeriodSeconds` | Time to save the world after SIGTERM. |
 | `mods` | The exact mod releases that the `prepare-mods` init container installs into `Mods/` before the server starts, see [Mods and terrain configuration](#mods-and-terrain-configuration). |
 
 ### Mods and terrain configuration
