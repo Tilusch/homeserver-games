@@ -110,7 +110,7 @@ Each value in `games/project-zomboid/values.yaml` has a row here that says why i
 | `resources.limits.memory` | The JVM heap is capped at 16g by `MAX_MEMORY`. The limit sits 2 GiB above it, as a guardrail for the memory the JVM uses outside the heap. |
 | `terminationGracePeriodSeconds` | Time to save the world after SIGTERM. |
 
-A row that starts with `?` says what the value does, because nothing records why it is set. The check lets such a row pass and lists it as a warning until somebody fills in the reason.
+A `?` marks an unknown reason. Missing explanations are reminders. A memory limit always needs a reason on its own row.
 
 ### Linux Workshop filenames
 
@@ -234,13 +234,13 @@ Each Service's `EXTERNAL-IP` should be the server IP, `167.114.208.190`.
 
 ## Rules
 
-Read [AGENTS.md](AGENTS.md) before editing. On human pull requests the `Rendered diff:` line is optional. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
+Read [AGENTS.md](AGENTS.md) before editing. Agent PRs must state the expected rendered diff. Human PRs may omit the `Rendered diff:` line. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
 
 CI shows old and new values in the PR comment and job summary. Secret contents are hidden. A failed comparison or an incorrect expectation fails the check. Bots and `renovate/` branches default to `versions` and may only declare `none` or `versions`. See the [shared rules](https://github.com/Tilusch/homeserver-argocd#rules) for the allowed changes, schema checks and secret scan.
 
 Follow the [local verification steps](https://github.com/Tilusch/homeserver-argocd#local-verification) to review the pinned checker and set `checker` to its checkout. From this repository's root run `mise -C "$checker/rules" run --locked verify`. To check an expectation locally, prefix the command with `EXPECTED_DIFF=none`, `EXPECTED_DIFF=versions` or the expected object list.
 
-Renovate tracks both pins in `.github/workflows/helm-template.yaml`. Review the proposed commit after it lands on Argo CD's main branch. Keep both pins and `AGENTS.md` on that same commit. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
+Renovate tracks both pins in `.github/workflows/helm-template.yaml`. Review the proposed commit after it lands on Argo CD's main branch. Use the same commit for both pins. Keep repository-specific instructions in `AGENTS.md`. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
 
 The comments in the Python scripts under `charts/*/files/` stay. The check doesn't read Python, and the scripts are part of the ConfigMaps whose checksum restarts the servers.
 
