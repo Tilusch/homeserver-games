@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       report: ${{ steps.checks.outputs.report }}
+      renovate_eligible: ${{ steps.checks.outputs.renovate_eligible }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,8 +22,9 @@ jobs:
           persist-credentials: false
       - name: Check the rules
         id: checks
-        uses: Tilusch/homeserver-argocd/rules@17be69c41781ffbc493a2ce186869abe54419ab8 # main
+        uses: Tilusch/homeserver-ci/rules@f8f7010524be8e69e9a420282cc1a305469f2547 # main
         with:
+          renovate-review: 'true'
           prepare: |
             python3 -B -m unittest discover -s tests -v
             for dir in games/*/; do
@@ -36,11 +38,23 @@ jobs:
               helm dependency build "charts/$game" > /dev/null
               helm template "$game" "charts/$game" -n "$game" -f "$dir/values.yaml"
             done
+  # Keep only template required. Renovate checks all jobs before automerging.
+  renovate-automerge:
+    needs: template
+    if: github.event.pull_request.user.login == 'renovate[bot]'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require a version-only diff for automerge
+        if: needs.template.outputs.renovate_eligible != 'true'
+        run: |
+          echo "::error::Automerge withheld. Review the rendered diff and merge manually if intended."
+          exit 1
   report:
     needs: template
     if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.template.outputs.report != '' }}
     permissions:
       pull-requests: write
-    uses: Tilusch/homeserver-argocd/.github/workflows/report.yaml@17be69c41781ffbc493a2ce186869abe54419ab8 # main
+    uses: Tilusch/homeserver-ci/.github/workflows/report.yaml@f8f7010524be8e69e9a420282cc1a305469f2547 # main
     with:
       report: ${{ needs.template.outputs.report }}
