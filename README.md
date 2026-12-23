@@ -238,11 +238,11 @@ The [shared lookup](https://github.com/Tilusch/homeserver-ci#renovate-lookup) ch
 
 ## Rules
 
-Read [AGENTS.md](AGENTS.md) before editing. Agent PRs must state the expected rendered diff. Human PRs may omit the `Rendered diff:` line. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
+Read [AGENTS.md](AGENTS.md) before editing. Human PRs and `feature/*` PRs opened through a user account may omit the `Rendered diff` line. Other agent PRs must include it. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
 
 CI shows old and new values in the PR comment and job summary. Secret contents are hidden. A failed comparison or an incorrect expectation fails the check. Bots and `renovate/` branches default to `versions` and may only declare `none` or `versions`. See the [shared rules](https://github.com/Tilusch/homeserver-ci#rules) for the allowed changes, schema checks and secret scan.
 
-When Renovate changes more than versions, review the rendered diff for the current commit before merging manually. Keep `template` required and `renovate-automerge` optional. The latter fails on broader changes or missing eligibility. With `platformAutomerge: false`, Renovate waits for all checks to pass. Agent expectations and technical checks remain mandatory.
+When Renovate changes more than versions, review the rendered diff for the current commit before merging manually. Keep `template` required and `renovate-automerge` optional. The latter fails on broader changes or missing eligibility. With `platformAutomerge: false`, Renovate waits for all checks to pass. CI always runs the technical checks and validates any supplied declaration.
 
 Helm validates each game's `values.schema.json`. The offline tests exercise the installer with the current pins, including archive names and corrupt-download handling. The rendered `mods.json` must match the values. Changes are compared by mod ID, including additions and removals.
 
