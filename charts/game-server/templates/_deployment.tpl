@@ -44,10 +44,6 @@ spec:
           command:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with $pod.args }}
-          args:
-            {{- toYaml . | nindent 12 }}
-          {{- end }}
           {{- with .Values.env }}
           env:
             {{- range $name, $value := . }}

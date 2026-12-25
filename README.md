@@ -187,7 +187,7 @@ Use port numbers that aren't already used on the node. Each port can only be bou
 
 ### What the game-server library reads
 
-`game-server.deployment` renders the Deployment, with one container named `server`. Call it from a game chart with a dict. `root` is the chart's context. `pod` is optional and adds the game's own pieces: `annotations`, `initContainers`, `command`, `args`, `volumeMounts` (of the server container) and `volumes`. Extra mounts and volumes come before the PVCs.
+`game-server.deployment` renders the Deployment, with one container named `server`. Call it from a game chart with a dict. `root` is the chart's context. `pod` is optional and adds the game's own pieces: `annotations`, `initContainers`, `command`, `volumeMounts` (of the server container) and `volumes`. Extra mounts and volumes come before the PVCs.
 
 The library reads these values from `games/<game>/values.yaml`:
 
@@ -198,10 +198,8 @@ The library reads these values from `games/<game>/values.yaml`:
 | `existingSecret` | A Secret whose keys become variables (passwords). Made by hand, never in Git. |
 | `ports` | `name` (lowercase, at most 15 characters), `port`, `protocol` (default `TCP`) |
 | `volumes` | One PVC each: `name`, `mountPath`, `size` |
-| `storageClassName` | Optional. `""` or unset means the cluster default (k3s local-path). |
 | `podSecurityContext`, `resources` | Optional, passed on as they are. |
 | `terminationGracePeriodSeconds` | Time to save the world after SIGTERM (default 120) |
-| `service` | Optional: `type`, `externalTrafficPolicy`, `annotations` |
 
 ## Check
 
@@ -240,10 +238,6 @@ The [shared lookup](https://github.com/Tilusch/homeserver-ci#renovate-lookup) ch
 
 Read [AGENTS.md](AGENTS.md) before editing. Human PRs and `feature/*` PRs opened through a user account may omit the `Rendered diff` line. Other agent PRs must include it. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
 
-CI shows old and new values in the PR comment and job summary. Secret contents are hidden. A failed comparison or an incorrect expectation fails the check. Bots and `renovate/` branches default to `versions` and may only declare `none` or `versions`. See the [shared rules](https://github.com/Tilusch/homeserver-ci#rules) for the allowed changes, schema checks and secret scan.
-
-When Renovate changes more than versions, review the rendered diff for the current commit before merging manually. Keep `template` required and `renovate-automerge` optional. The latter fails on broader changes or missing eligibility. With `platformAutomerge: false`, Renovate waits for all checks to pass. CI always runs the technical checks and validates any supplied declaration.
-
 Helm validates each game's `values.schema.json`. The offline tests exercise the installer with the current pins, including archive names and corrupt-download handling. The rendered `mods.json` must match the values. Changes are compared by mod ID, including additions and removals.
 
 For a Vintage Story pin change, put the requested IDs in the agent PR description, e.g. `Expected mods: aculinaryartillery, elkphysics`. For a human PR this is optional. Set `EXPECTED_MODS=aculinaryartillery,elkphysics` on the local verify command to check the same scope. Verify the ZIP and checksum for each changed URL separately. CI does not fetch third-party mods.
@@ -256,9 +250,7 @@ mise x github:guarnz/deadvalues@0.1.9 -- deadvalues check \
   --release vintage-story -n vintage-story --fail-on none
 ```
 
-Follow the [local verification steps](https://github.com/Tilusch/homeserver-ci#local-verification) to review the pinned checker and set `checker` to its checkout. From this repository's root run `mise -C "$checker/rules" run --locked verify`. To check an expectation locally, prefix the command with `EXPECTED_DIFF=none`, `EXPECTED_DIFF=versions` or the expected object list.
-
-Renovate tracks the checker and report workflow in `.github/workflows/helm-template.yaml` and the lookup workflow in `.github/workflows/renovate-lookup.yaml`. Review the commit on the [homeserver-ci main branch](https://github.com/Tilusch/homeserver-ci/tree/main) before approving the update in the Dependency Dashboard. Use the same commit for all three pins. Keep repository-specific instructions in `AGENTS.md`. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
+The [shared README](https://github.com/Tilusch/homeserver-ci#readme) describes the checks, the report, manual review of Renovate PRs, [local verification](https://github.com/Tilusch/homeserver-ci#local-verification) and [updating the pinned checker](https://github.com/Tilusch/homeserver-ci#maintaining-the-shared-checks). After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
 
 The comments in the Python scripts under `charts/*/files/` stay. The check doesn't read Python, and the scripts are part of the ConfigMaps whose checksum restarts the servers.
 

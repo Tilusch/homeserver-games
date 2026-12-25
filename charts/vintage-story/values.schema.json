@@ -38,18 +38,9 @@
         }
       }
     },
-    "storageClassName": {"type": "string"},
     "terminationGracePeriodSeconds": {"type": "integer", "minimum": 1},
     "resources": {"type": "object"},
     "podSecurityContext": {"type": "object"},
-    "service": {
-      "type": "object", "additionalProperties": false,
-      "properties": {
-        "type": {"enum": ["LoadBalancer", "NodePort", "ClusterIP"]},
-        "externalTrafficPolicy": {"enum": ["Cluster", "Local"]},
-        "annotations": {"type": "object"}
-      }
-    },
     "mods": {
       "type": "array",
       "items": {
