@@ -154,7 +154,7 @@ The `DoLuaChecksum` setting lives in `Server/Jonas.ini` on the data PVC. `DoLuaC
 
 ### Mods and terrain configuration
 
-On pod creation, the `prepare-mods` init container stages the pack before the game can generate spawn. The `mods` list in `games/vintage-story/values.yaml` pins the exact release of each mod: `id`, `version`, download `url` and the archive's `sha256`. It currently holds 90 mods, each at its newest release tagged for Vintage Story 1.22. Vintage Story supplies `game`, `creative` and `survival`.
+On pod creation, the `prepare-mods` init container stages the pack before the game can generate spawn. The `mods` list in `games/vintage-story/values.yaml` pins the exact release of each mod: `id`, `version`, download `url` and the archive's `sha256`. It currently holds 90 mods, each at its newest release tagged for Vintage Story 1.22 except the [held-back mods](#held-back-mods). Vintage Story supplies `game`, `creative` and `survival`.
 
 To add or update a mod, copy its download link from mods.vintagestory.at into `url` (write a space in the link as `%20`) and set `sha256` to the archive's checksum (`sha256sum file.zip`). Add the mods it lists as dependencies too. Worldgen mods such as Terra Prety, Watersheds, Rivers and BetterRuins should only change before a fresh world. The link name in `Mods/` is the URL's `dl=` parameter, or its last path segment, and must end in `.zip`. Helm refuses an entry without `id`, `version`, `url` or a valid `sha256`, so Argo CD shows the error before the pod restarts.
 
@@ -169,6 +169,14 @@ kubectl -n vintage-story logs deploy/vintage-story -c prepare-mods
 kubectl -n vintage-story logs -f deploy/vintage-story -c server
 ```
 
+### Held-back mods
+
+These mods have a newer 1.22 release that isn't safe for the running world yet. Check them first at the next update, then remove the row.
+
+| Mods | Pinned | Skipped | Why |
+|---|---|---|---|
+| `aculinaryartillery`, `expandedfoods`, `efmealsmodule` | 2.0.0-dev.32, 2.0.0-dev.18, 1.0.0-dev.9 | 2.0.0-dev.34, 2.0.0-dev.20, 1.0.0-dev.11 | A Culinary Artillery dev.34 can crash the client on the tooltip of a crock with a seasoned meal. A fix is announced for the release after it. For the versions in between, players report handbook crashes on dried cactus fruit. Update all three together. |
+| `vsvillage` | 6.2.1 | 7.0.0-pre.1 | A test preview. The author warns against using it on a world you want to keep. |
 
 ## Adding a game
 

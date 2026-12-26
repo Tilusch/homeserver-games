@@ -3,7 +3,7 @@ image:
   tag: v1.4.1
 
 env:
-  GAME_VERSION: "1.22.7"
+  GAME_VERSION: "1.22.8"
   GAME_BRANCH: "stable"
   REGENERATE_CONFIG: "true"
   serverName: "Jonasservers Vintage Story"
@@ -115,13 +115,13 @@ mods:
     url: https://moddbcdn.vintagestory.at/FotSA-Capreolinae-v2_9c3def825be5c59713c6ae0ede1bb268.zip?dl=FotSA-Capreolinae-v2.0.21.zip
     sha256: baae8f7755ea92a9e6061811f22eab9eee7f6e9e36294a18e94ccf4c58cb19f3
   - id: carryon
-    version: "2.0.0-rc.1"
-    url: https://moddbcdn.vintagestory.at/CarryOn-1.22.0_v2.0._61efe1fabff7a88a6faaba0f2ddd6430.zip?dl=CarryOn-1.22.0_v2.0.0-rc.1.zip
-    sha256: 7bdd19f141fde4f7ed6588cac05d51a2d2d5d56ed618cba461f76a4dde42be80
+    version: "2.0.0-rc.2"
+    url: https://moddbcdn.vintagestory.at/CarryOn-1.22.0_v2.0._301611257eec3f376b7bf8f734232508.zip?dl=CarryOn-1.22.0_v2.0.0-rc.2.zip
+    sha256: e8646eb05c950b195f498cd97f8a19534ff0ff683d47837959830c4db0332e2f
   - id: carryonlib
-    version: "1.0.0-rc.1"
-    url: https://moddbcdn.vintagestory.at/CarryOnLib-1.22.0_v1_025bcde007517cc105b720ca5d7d1075.zip?dl=CarryOnLib-1.22.0_v1.0.0-rc.1.zip
-    sha256: 894fc5f506012df75f88e3ecb1b431d944a591d24efa3b23cffc20a58ff2ffbe
+    version: "1.0.0-rc.2"
+    url: https://moddbcdn.vintagestory.at/CarryOnLib-1.22.0_v1_37ea6ed7153383a69c741957e2614dfc.zip?dl=CarryOnLib-1.22.0_v1.0.0-rc.2.zip
+    sha256: 8b0ae44ebc752d08cdd3267878ec7bdc6b96f883ad74650f8ed03df5c8c7c601
   - id: casuariidae
     version: "1.1.14"
     url: https://moddbcdn.vintagestory.at/FotSA-Casuariidae-v1_fc5a3b038f2102fe1e1e22a1198a93ae.zip?dl=FotSA-Casuariidae-v1.1.14.zip
@@ -171,9 +171,9 @@ mods:
     url: https://moddbcdn.vintagestory.at/ExpandedFoods_ChefsT_d41755600bd1dc03f66232775e403dd9.zip?dl=ExpandedFoods_ChefsTricks_1.0.0-dev.6.zip
     sha256: 92e2fa102dd89f2ea706f8dd36325109785a0e9ac1109f5fd0df688f7bf1424f
   - id: effectlib
-    version: "1.2.6"
-    url: https://moddbcdn.vintagestory.at/effectlib_1.2.6_c11c2e04564abefde08bc3200d64733f.zip?dl=effectlib_1.2.6.zip
-    sha256: 0ad126ac2163cc7cd6c029d91735d218fb1494feb63a276e0c81d81af6e64ef5
+    version: "1.2.7"
+    url: https://moddbcdn.vintagestory.at/effectlib_1.2.7_8587d27ff910d4cfcd371dbfe8ba6a23.zip?dl=effectlib_1.2.7.zip
+    sha256: e9b16a255e105ae0e992cc91879355d182d6a2e900c851fafd5d399c235930ca
   - id: efmealsmodule
     version: "1.0.0-dev.9"
     url: https://moddbcdn.vintagestory.at/ExpandedFoods_MealsM_72ff1eb4843d72a680f1718585e03236.zip?dl=ExpandedFoods_MealsModule_1.0.0-dev.9.zip
@@ -243,17 +243,17 @@ mods:
     url: https://moddbcdn.vintagestory.at/genelib_3.2.1_84c992a6654368e94a281b90a80b1475.zip?dl=genelib_3.2.1.zip
     sha256: a222d7b1d6f30f2b7479703bd14a1d0bb994d7fc3829ef757bf7c0625ff28165
   - id: ghostchunks
-    version: "1.6.27"
-    url: https://moddbcdn.vintagestory.at/GhostChunks1.6.27_679fccabe11d907c0e3156db9fbe8f8b.zip?dl=GhostChunks1.6.27.zip
-    sha256: 1ec88f61fc5945ee02ec1abb2244bde582547f3bbffcbf25984aa1b289513841
+    version: "1.6.29"
+    url: https://moddbcdn.vintagestory.at/GhostChunks1.6.29_99e975f1d74b22d29c95738898cb6781.zip?dl=GhostChunks1.6.29.zip
+    sha256: 4b189ac9d106c236a901bbdbcfcde25519aaa8c8615793f7eaab8e731ad543ff
   - id: iniidae
     version: "0.1.8"
     url: https://moddbcdn.vintagestory.at/FotSA-Iniidae-v0.1.8_65c74e4c56ab2869933dde1e9cf90b65.zip?dl=FotSA-Iniidae-v0.1.8.zip
     sha256: d8fa18bf2c6e8744e9093f12289b3d00abde760e018d04e84e81d82a358562fc
   - id: jaunt
-    version: "3.3.1"
-    url: https://moddbcdn.vintagestory.at/jaunt_3.3.1_617dce59cb047b3401016a2fbd887ca5.zip?dl=jaunt_3.3.1.zip
-    sha256: 54c4d33e508ede71fa3eaacf34ff85363e48f3a069c67b70d250c5551f63e1af
+    version: "3.4.0"
+    url: https://moddbcdn.vintagestory.at/jaunt_3.4.0_ed0876f33c5ea26981f6842322d5f7ec.zip?dl=jaunt_3.4.0.zip
+    sha256: c01011e4853bc9f53cdf75bb933d87ccca118f8635fed25b7dcb3d6b819c9176
   - id: jsonpatcheslib
     version: "1.5.9"
     url: https://moddbcdn.vintagestory.at/jsonpatcheslib_1.5.9_242c72a2d6e120bf678ea8ed6228632b.zip?dl=jsonpatcheslib_1.5.9.zip
@@ -371,9 +371,9 @@ mods:
     url: https://moddbcdn.vintagestory.at/vsroofing_2.1.2_5cfd4687432751511835aceb3cb14f74.zip?dl=vsroofing_2.1.2.zip
     sha256: afa29374f4136139ab48e724a89ad071f0ffc7a3f523815c1b64aa2fca8bce56
   - id: vsvillage
-    version: "6.2.0"
-    url: https://moddbcdn.vintagestory.at/vsvillage_v6.2.0_806f38a7dcb15fe604a1e9e64efb34b5.zip?dl=vsvillage_v6.2.0.zip
-    sha256: 21c0e42c83d5d138da897c84f94608240697d1b25b95490ff4a8591f43ce100e
+    version: "6.2.1"
+    url: https://moddbcdn.vintagestory.at/vsvillage_v6.2.1_b3039a89f14f58b02e5b104b04f787d1.zip?dl=vsvillage_v6.2.1.zip
+    sha256: 0446681f43e57095b25dd605f9c24e7703f111d8c69f381f934339b9737b45b5
   - id: vsvillageaged
     version: "0.0.8"
     url: https://moddbcdn.vintagestory.at/VSVillageAgedv0.0.8_05d0795c21c92e91e5676679902a2a4c.zip?dl=VSVillageAgedv0.0.8.zip
@@ -411,6 +411,6 @@ mods:
     url: https://moddbcdn.vintagestory.at/wolftaming_v5.0.1_dac44930c722c70ce0f3c9bf99f979dd.zip?dl=wolftaming_v5.0.1.zip
     sha256: 8b61827def64e122d7b64bf338513f8995342a1786721d29cce26cb070d8c455
   - id: zombpspatch
-    version: "2.7.1"
-    url: https://moddbcdn.vintagestory.at/Zombs-Purposeful-Sto_38a930ce6f0a587d2a4e9d80ee904dfa.zip?dl=Zombs-Purposeful-Storage-Weapon-Patches-2.7.1.zip
-    sha256: f028bb61e0c799ad65a9a3fe55fc38d12352d945258454adbad5f964dd02d093
+    version: "2.8.1"
+    url: https://moddbcdn.vintagestory.at/Zombs-Purposeful-Sto_f1f06d0a54d906adcdaa60e0a9470e32.zip?dl=Zombs-Purposeful-Storage-Weapon-Patches-2.8.1.zip
+    sha256: 11afa1cdba90ff099259fe1aa03310866954c97e49f612a17d02a7f1d5f2f89c
