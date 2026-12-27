@@ -3,7 +3,7 @@ image:
   tag: v1.4.1
 
 env:
-  GAME_VERSION: "1.22.7"
+  GAME_VERSION: "1.22.8"
   GAME_BRANCH: "stable"
   REGENERATE_CONFIG: "true"
   serverName: "Jonasservers Vintage Story"
