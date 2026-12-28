@@ -4,7 +4,7 @@ Game servers for the k3s homeserver. Every folder in `games/` becomes its own Ar
 
 ```
 charts/
-  game-server/             # library chart: Deployment + PVCs + LoadBalancer Service, used by every game
+  game-server/             # library chart: Deployment + PVCs + LoadBalancer Service + NetworkPolicy, used by every game
   project-zomboid/         # Workshop startup script (files/) and its ConfigMap
   vintage-story/           # mod installer and mod configs (files/), turned into one ConfigMap
 games/
@@ -24,6 +24,7 @@ Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because t
 ## How it works
 
 - **Ports:** each game gets one `LoadBalancer` Service for all of its ports. k3s (ServiceLB) binds them directly on the server's public IP, the same way Traefik gets 80 and 443. Game traffic doesn't go through Traefik. `externalTrafficPolicy: Local` keeps the players' real IPs visible to the server, for bans and logs.
+- **Network:** each namespace denies all traffic except players on the game's `ports`, DNS and the internet. Mods are other people's code, so a game reaches neither the other apps nor the server itself, not even through its public address. Put a new address of the server into `charts/game-server/templates/_networkpolicy.tpl`.
 - **Storage:** each game has two volumes (k3s `local-path`). `server` holds the game files, which can always be downloaded again. `data` holds config, saves, mods and backups. Each entry in `volumes` becomes one PVC named `<release>-<name>`. Argo CD never prunes or deletes these volumes, so the world data survives even if you remove a game or its Application.
 - **One server per world:** the Deployment uses the `Recreate` strategy, so there are never two servers on the same world volume.
 - **Passwords:** a game that needs passwords reads them from its own Secret (`existingSecret` in its values), created by hand, never in Git. Its pod doesn't start until that Secret exists, so a server can never come up with a default admin password. Project Zomboid has such a Secret. Vintage Story is public and has none.
@@ -172,10 +173,11 @@ kubectl -n vintage-story logs -f deploy/vintage-story -c server
 
 ## Adding a game
 
-1. Create the chart `charts/<name>/`. For a plain server, copy `Chart.yaml`, `values.schema.json` and `.helmignore` from `charts/project-zomboid`. Adapt the name, description and supported values, then add the three templates below.
+1. Create the chart `charts/<name>/`. For a plain server, copy `Chart.yaml`, `values.schema.json` and `.helmignore` from `charts/project-zomboid`. Adapt the name, description and supported values, then add the four templates below.
    - `templates/deployment.yaml`: `{{ include "game-server.deployment" (dict "root" .) }}`
    - `templates/service.yaml`: `{{ include "game-server.service" . }}`
    - `templates/pvc.yaml`: `{{ include "game-server.pvcs" . }}`
+   - `templates/networkpolicy.yaml`: `{{ include "game-server.networkPolicy" . }}`
 
    Scripts or configs go in `files/` with a ConfigMap template. Pass extra mounts, init containers or a command as `pod` to `game-server.deployment`, as the existing games do. [What the game-server library reads](#what-the-game-server-library-reads) lists the options.
 2. Create `games/<name>/values.yaml`, using the existing games as templates: image, `env`, `ports`, `volumes`, `resources`, `existingSecret`.
