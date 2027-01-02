@@ -16,4 +16,4 @@ permissions:
 
 jobs:
   lookup:
-    uses: Tilusch/homeserver-ci/.github/workflows/renovate-lookup.yaml@3b3e7c245aa2e3f6dd5de12944e7de6cee1a860f # main
+    uses: Tilusch/homeserver-ci/.github/workflows/renovate-lookup.yaml@49919359ed7981774fa64014dd996b697a8d813c # main
