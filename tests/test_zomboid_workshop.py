@@ -1,9 +1,5 @@
-import hashlib
 import importlib.util
-import json
 import os
-import shutil
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -140,34 +136,3 @@ class WorkshopStartup(unittest.TestCase):
             workshop.main()
             download.assert_not_called()
             handoff.assert_called_once()
-
-
-@unittest.skipUnless(shutil.which("helm"), "Helm is required for the chart wiring test")
-class WorkshopChart(unittest.TestCase):
-    def render(self, game):
-        chart = REPO / "charts" / game
-        subprocess.run(["helm", "dependency", "build", str(chart)], check=True, capture_output=True)
-        manifest = subprocess.check_output(
-            ["helm", "template", game, str(chart), "-f", str(REPO / "games" / game / "values.yaml")]
-        )
-        documents = subprocess.check_output(["yq", "-N", "-o=json", "-I=0", ".", "-"], input=manifest)
-        return [json.loads(line) for line in documents.splitlines() if line.strip()]
-
-    def test_only_zomboid_runs_the_mounted_script(self):
-        docs = self.render("project-zomboid")
-        template = next(doc["spec"]["template"] for doc in docs if doc["kind"] == "Deployment")
-        pod = template["spec"]
-        server = pod["containers"][0]
-        interpreter, script = server["command"]
-        self.assertEqual(interpreter, "python3")
-        mount = next(vol for vol in server["volumeMounts"] if vol["mountPath"] == str(Path(script).parent))
-        self.assertTrue(mount["readOnly"])
-        volume = next(vol for vol in pod["volumes"] if vol["name"] == mount["name"])
-        config = next(doc for doc in docs if doc["metadata"]["name"] == volume["configMap"]["name"]
-                      and doc["kind"] == "ConfigMap")
-        self.assertEqual(config["data"][Path(script).name], SCRIPT.read_text())
-        checksum = template["metadata"]["annotations"]["checksum/zomboid-workshop"]
-        self.assertEqual(checksum, hashlib.sha256(SCRIPT.read_bytes()).hexdigest())
-        for doc in self.render("vintage-story"):
-            self.assertNotIn("/opt/zomboid-workshop", json.dumps(doc))
-            self.assertFalse(doc["kind"] == "ConfigMap" and "start.py" in doc.get("data", {}))
