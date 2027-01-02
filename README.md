@@ -4,7 +4,7 @@ Game servers for the k3s homeserver. Every folder in `games/` becomes its own Ar
 
 ```
 charts/
-  game-server/             # library chart: Deployment + PVCs + LoadBalancer Service, used by every game
+  game-server/             # library chart: Deployment + PVCs + LoadBalancer Service + NetworkPolicy, used by every game
   project-zomboid/         # Workshop startup script (files/) and its ConfigMap
   vintage-story/           # mod installer and mod configs (files/), turned into one ConfigMap
 games/
@@ -24,7 +24,9 @@ Any `*.tilheini.ch` name works too, for example `zomboid.tilheini.ch`, because t
 ## How it works
 
 - **Ports:** each game gets one `LoadBalancer` Service for all of its ports. k3s (ServiceLB) binds them directly on the server's public IP, the same way Traefik gets 80 and 443. Game traffic doesn't go through Traefik. `externalTrafficPolicy: Local` keeps the players' real IPs visible to the server, for bans and logs.
+- **Network:** each namespace denies all traffic except players on the game's `ports`, DNS and the internet. Mods are other people's code, so a game reaches neither the other apps nor the server itself, not even through its public address. Put a new address of the server into `charts/game-server/templates/_networkpolicy.tpl`.
 - **Storage:** each game has two volumes (k3s `local-path`). `server` holds the game files, which can always be downloaded again. `data` holds config, saves, mods and backups. Each entry in `volumes` becomes one PVC named `<release>-<name>`. Argo CD never prunes or deletes these volumes, so the world data survives even if you remove a game or its Application.
+- **Storage checks** in [the chart tests](tests/test_game_charts.py) follow both game directories from the server container to the original claims. A renamed claim can leave the old world intact while the game opens an empty one. Plan a data migration before changing a mount path or claim name.
 - **One server per world:** the Deployment uses the `Recreate` strategy, so there are never two servers on the same world volume.
 - **Passwords:** a game that needs passwords reads them from its own Secret (`existingSecret` in its values), created by hand, never in Git. Its pod doesn't start until that Secret exists, so a server can never come up with a default admin password. Project Zomboid has such a Secret. Vintage Story is public and has none.
 - Renovate tracks both pinned container images through Helm values. Zomboid installs the latest stable game build through SteamCMD on startup, so it has no separate game version to bump. Vintage Story installs the pinned `GAME_VERSION`.
@@ -180,10 +182,11 @@ These mods have a newer 1.22 release that isn't safe for the running world yet. 
 
 ## Adding a game
 
-1. Create the chart `charts/<name>/`. For a plain server, copy `Chart.yaml`, `values.schema.json` and `.helmignore` from `charts/project-zomboid`. Adapt the name, description and supported values, then add the three templates below.
+1. Create the chart `charts/<name>/`. For a plain server, copy `Chart.yaml`, `values.schema.json` and `.helmignore` from `charts/project-zomboid`. Adapt the name, description and supported values, then add the four templates below.
    - `templates/deployment.yaml`: `{{ include "game-server.deployment" (dict "root" .) }}`
    - `templates/service.yaml`: `{{ include "game-server.service" . }}`
    - `templates/pvc.yaml`: `{{ include "game-server.pvcs" . }}`
+   - `templates/networkpolicy.yaml`: `{{ include "game-server.networkPolicy" . }}`
 
    Scripts or configs go in `files/` with a ConfigMap template. Pass extra mounts, init containers or a command as `pod` to `game-server.deployment`, as the existing games do. [What the game-server library reads](#what-the-game-server-library-reads) lists the options.
 2. Create `games/<name>/values.yaml`, using the existing games as templates: image, `env`, `ports`, `volumes`, `resources`, `existingSecret`.
@@ -195,7 +198,7 @@ Use port numbers that aren't already used on the node. Each port can only be bou
 
 ### What the game-server library reads
 
-`game-server.deployment` renders the Deployment, with one container named `server`. Call it from a game chart with a dict. `root` is the chart's context. `pod` is optional and adds the game's own pieces: `annotations`, `initContainers`, `command`, `args`, `volumeMounts` (of the server container) and `volumes`. Extra mounts and volumes come before the PVCs.
+`game-server.deployment` renders the Deployment, with one container named `server`. Call it from a game chart with a dict. `root` is the chart's context. `pod` is optional and adds the game's own pieces: `annotations`, `initContainers`, `command`, `volumeMounts` (of the server container) and `volumes`. Extra mounts and volumes come before the PVCs.
 
 The library reads these values from `games/<game>/values.yaml`:
 
@@ -206,10 +209,8 @@ The library reads these values from `games/<game>/values.yaml`:
 | `existingSecret` | A Secret whose keys become variables (passwords). Made by hand, never in Git. |
 | `ports` | `name` (lowercase, at most 15 characters), `port`, `protocol` (default `TCP`) |
 | `volumes` | One PVC each: `name`, `mountPath`, `size` |
-| `storageClassName` | Optional. `""` or unset means the cluster default (k3s local-path). |
 | `podSecurityContext`, `resources` | Optional, passed on as they are. |
 | `terminationGracePeriodSeconds` | Time to save the world after SIGTERM (default 120) |
-| `service` | Optional: `type`, `externalTrafficPolicy`, `annotations` |
 
 ## Check
 
@@ -248,10 +249,6 @@ The [shared lookup](https://github.com/Tilusch/homeserver-ci#renovate-lookup) ch
 
 Read [AGENTS.md](AGENTS.md) before editing. Human PRs and `feature/*` PRs opened through a user account may omit the `Rendered diff` line. Other agent PRs must include it. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment project-zomboid`. Append JSON pointers only to check the exact fields on an object.
 
-CI shows old and new values in the PR comment and job summary. Secret contents are hidden. A failed comparison or an incorrect expectation fails the check. Bots and `renovate/` branches default to `versions` and may only declare `none` or `versions`. See the [shared rules](https://github.com/Tilusch/homeserver-ci#rules) for the allowed changes, schema checks and secret scan.
-
-When Renovate changes more than versions, review the rendered diff for the current commit before merging manually. Keep `template` required and `renovate-automerge` optional. The latter fails on broader changes or missing eligibility. With `platformAutomerge: false`, Renovate waits for all checks to pass. CI always runs the technical checks and validates any supplied declaration.
-
 Helm validates each game's `values.schema.json`. The offline tests exercise the installer with the current pins, including archive names and corrupt-download handling. The rendered `mods.json` must match the values. Changes are compared by mod ID, including additions and removals.
 
 For a Vintage Story pin change, put the requested IDs in the agent PR description, e.g. `Expected mods: aculinaryartillery, elkphysics`. For a human PR this is optional. Set `EXPECTED_MODS=aculinaryartillery,elkphysics` on the local verify command to check the same scope. Verify the ZIP and checksum for each changed URL separately. CI does not fetch third-party mods.
@@ -264,9 +261,7 @@ mise x github:guarnz/deadvalues@0.1.9 -- deadvalues check \
   --release vintage-story -n vintage-story --fail-on none
 ```
 
-Follow the [local verification steps](https://github.com/Tilusch/homeserver-ci#local-verification) to review the pinned checker and set `checker` to its checkout. From this repository's root run `mise -C "$checker/rules" run --locked verify`. To check an expectation locally, prefix the command with `EXPECTED_DIFF=none`, `EXPECTED_DIFF=versions` or the expected object list.
-
-Renovate tracks the checker and report workflow in `.github/workflows/helm-template.yaml` and the lookup workflow in `.github/workflows/renovate-lookup.yaml`. Review the commit on the [homeserver-ci main branch](https://github.com/Tilusch/homeserver-ci/tree/main) before approving the update in the Dependency Dashboard. Use the same commit for all three pins. Keep repository-specific instructions in `AGENTS.md`. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
+The [shared README](https://github.com/Tilusch/homeserver-ci#readme) describes the checks, the report, manual review of Renovate PRs, [local verification](https://github.com/Tilusch/homeserver-ci#local-verification) and [updating the pinned checker](https://github.com/Tilusch/homeserver-ci#maintaining-the-shared-checks). After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
 
 The comments in the Python scripts under `charts/*/files/` stay. The check doesn't read Python, and the scripts are part of the ConfigMaps whose checksum restarts the servers.
 

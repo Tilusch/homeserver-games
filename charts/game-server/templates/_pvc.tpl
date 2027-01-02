@@ -13,9 +13,6 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  {{- with $.Values.storageClassName }}
-  storageClassName: {{ . }}
-  {{- end }}
   resources:
     requests:
       storage: {{ .size }}
