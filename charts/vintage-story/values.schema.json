@@ -28,7 +28,11 @@
       }
     },
     "volumes": {
-      "type": "array",
+      "type": "array", "minItems": 2,
+      "allOf": [
+        {"contains": {"properties": {"name": {"const": "server"}}}},
+        {"contains": {"properties": {"name": {"const": "data"}}}}
+      ],
       "items": {
         "type": "object", "additionalProperties": false, "required": ["name", "size", "mountPath"],
         "properties": {
